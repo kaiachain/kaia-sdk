@@ -6,7 +6,7 @@ host = "https://public-en-kairos.node.kaia.io"
 w3 = Web3(Web3.HTTPProvider(host))
 
 # kaia_getNodesByState has no dedicated SDK wrapper; call it through the provider.
-# Pass [] (or omit) for the states filter to return nodes in all states.
+# Pass [] for the states filter to return nodes in all states (this argument is required).
 kaia_response = w3.provider.make_request("kaia_getNodesByState", ["latest", ["ValActive"]])
 
 print(kaia_response)

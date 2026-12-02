@@ -19,6 +19,8 @@ paths:
 
         **NOTE:** *In versions earlier than Kaia v1.7.0, only integer block number, the string "earliest" and "latest" are available.*
 
+        *Since the Permissionless hardfork, the committee consists of ValActive nodes that are not suspended. If every ValActive node is suspended, the committee falls back to all ValActive nodes.*
+
         **JSONRPC:** `kaia_getCommitteeSize`
       tags:
         - kaia

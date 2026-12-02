@@ -6,12 +6,12 @@ import java.io.IOException;
 public class KlayGetBlockWithConsensusInfoByNumberRangeExample {
     private Web3j w3 = new Web3j(new HttpService("https://public-en-kairos.node.kaia.io"));
     void klayGetBlockWithConsensusInfoByNumberRangeExample() throws IOException {
-        Integer blockNumber = 1;
-        Integer numberRange = 1;
+        Integer startBlockNumber = 1;
+        Integer endBlockNumber = 1; // inclusive; at most 50 blocks per call
         KlayGetBlockWithConsensusInfoByNumberRangeResponse response = w3
             .klayGetBlockWithConsensusInfoByNumberRange(
-                blockNumber,
-                numberRange)
+                startBlockNumber,
+                endBlockNumber)
             .send();
         response.getResult();
     }

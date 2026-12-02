@@ -15,7 +15,7 @@ paths:
       operationId: getPFS
       summary: "governance_getPFS"
       description: |
-        Returns the VRank Proposal Failure Scores (PFS) for all validators at the specified block, keyed by validator address. A higher score indicates more proposal failures attributed to the validator. If the block parameter is not set, the latest block is used.
+        Returns the cumulative VRank Proposal Failure Scores (PFS) through the specified block within its VRank epoch, keyed by proposer address. Each round that a proposer started but did not finalize adds one failure; the failed rounds of block N-1 are recorded in block N. A validator that reaches the PFS threshold (initially 2) is not qualified at the next epoch transition. Querying a block before the Permissionless hardfork, or above the latest block, returns an error. A missing, `latest` or `pending` block number means the latest block. See [KIP-227](https://github.com/kaiachain/kips/blob/main/KIPs/kip-227.md).
 
         **NOTE:**
 
@@ -89,7 +89,7 @@ components:
       properties:
         result:
           type: object
-          description: Map of validator address to its Proposal Failure Score.
+          description: Map of proposer address to its cumulative Proposal Failure Score within the VRank epoch.
           additionalProperties:
             type: number
             description: Proposal Failure Score for the validator.

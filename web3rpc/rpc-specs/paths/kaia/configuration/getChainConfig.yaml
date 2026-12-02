@@ -12,7 +12,7 @@ servers:
 paths:
   /kaia/configuration/getChainConfig:
     post:
-      operationId: ..getChainConfig
+      operationId: .getChainConfig
       summary: "[Configuration] kaia_getChainConfig"
       description: |
         Returns the chain configuration at the given block number.

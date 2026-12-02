@@ -18,7 +18,7 @@ class DebugApi(Module):
     
     
     _backtrace_at: Method[Callable[..., Any]] = Method(
-        namespace + "_backtraceAt", mungers=[default_root_munger]
+        namespace + "_" + "backtraceAt".lstrip("$."), mungers=[default_root_munger]
     )
 
     def backtrace_at(self, *args) -> Any:
@@ -26,7 +26,7 @@ class DebugApi(Module):
     
     
     _block_profile: Method[Callable[..., Any]] = Method(
-        namespace + "_blockProfile", mungers=[default_root_munger]
+        namespace + "_" + "blockProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def block_profile(self, *args) -> Any:
@@ -34,7 +34,7 @@ class DebugApi(Module):
     
     
     _chaindb_compact: Method[Callable[..., Any]] = Method(
-        namespace + "_chaindbCompact", mungers=[default_root_munger]
+        namespace + "_" + "chaindbCompact".lstrip("$."), mungers=[default_root_munger]
     )
 
     def chaindb_compact(self, *args) -> Any:
@@ -42,7 +42,7 @@ class DebugApi(Module):
     
     
     _chaindb_property: Method[Callable[..., Any]] = Method(
-        namespace + "_chaindbProperty", mungers=[default_root_munger]
+        namespace + "_" + "chaindbProperty".lstrip("$."), mungers=[default_root_munger]
     )
 
     def chaindb_property(self, *args) -> Any:
@@ -50,7 +50,7 @@ class DebugApi(Module):
     
     
     _cpu_profile: Method[Callable[..., Any]] = Method(
-        namespace + "_cpuProfile", mungers=[default_root_munger]
+        namespace + "_" + "cpuProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def cpu_profile(self, *args) -> Any:
@@ -58,7 +58,7 @@ class DebugApi(Module):
     
     
     _dump_block: Method[Callable[..., Any]] = Method(
-        namespace + "_dumpBlock", mungers=[default_root_munger]
+        namespace + "_" + "dumpBlock".lstrip("$."), mungers=[default_root_munger]
     )
 
     def dump_block(self, *args) -> Any:
@@ -66,7 +66,7 @@ class DebugApi(Module):
     
     
     _dump_state_trie: Method[Callable[..., Any]] = Method(
-        namespace + "_dumpStateTrie", mungers=[default_root_munger]
+        namespace + "_" + "dumpStateTrie".lstrip("$."), mungers=[default_root_munger]
     )
 
     def dump_state_trie(self, *args) -> Any:
@@ -74,15 +74,23 @@ class DebugApi(Module):
     
     
     _free_os_memory: Method[Callable[..., Any]] = Method(
-        namespace + "_freeOsMemory", mungers=[default_root_munger]
+        namespace + "_" + "freeOSMemory".lstrip("$."), mungers=[default_root_munger]
     )
 
     def free_os_memory(self, *args) -> Any:
         return self._free_os_memory(*args)
     
     
+    _gasless_info: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "gaslessInfo".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def gasless_info(self, *args) -> Any:
+        return self._gasless_info(*args)
+    
+    
     _gc_stats: Method[Callable[..., Any]] = Method(
-        namespace + "_gcStats", mungers=[default_root_munger]
+        namespace + "_" + "gcStats".lstrip("$."), mungers=[default_root_munger]
     )
 
     def gc_stats(self, *args) -> Any:
@@ -90,7 +98,7 @@ class DebugApi(Module):
     
     
     _get_bad_blocks: Method[Callable[..., Any]] = Method(
-        namespace + "_getBadBlocks", mungers=[default_root_munger]
+        namespace + "_" + "getBadBlocks".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_bad_blocks(self, *args) -> Any:
@@ -98,7 +106,7 @@ class DebugApi(Module):
     
     
     _get_block_rlp: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockRlp", mungers=[default_root_munger]
+        namespace + "_" + "getBlockRlp".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_rlp(self, *args) -> Any:
@@ -106,7 +114,7 @@ class DebugApi(Module):
     
     
     _get_modified_accounts_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getModifiedAccountsByHash", mungers=[default_root_munger]
+        namespace + "_" + "getModifiedAccountsByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_modified_accounts_by_hash(self, *args) -> Any:
@@ -114,7 +122,7 @@ class DebugApi(Module):
     
     
     _get_modified_accounts_by_number: Method[Callable[..., Any]] = Method(
-        namespace + "_getModifiedAccountsByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getModifiedAccountsByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_modified_accounts_by_number(self, *args) -> Any:
@@ -122,7 +130,7 @@ class DebugApi(Module):
     
     
     _get_modified_storage_nodes_by_number: Method[Callable[..., Any]] = Method(
-        namespace + "_getModifiedStorageNodesByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getModifiedStorageNodesByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_modified_storage_nodes_by_number(self, *args) -> Any:
@@ -130,15 +138,23 @@ class DebugApi(Module):
     
     
     _go_trace: Method[Callable[..., Any]] = Method(
-        namespace + "_goTrace", mungers=[default_root_munger]
+        namespace + "_" + "goTrace".lstrip("$."), mungers=[default_root_munger]
     )
 
     def go_trace(self, *args) -> Any:
         return self._go_trace(*args)
     
     
+    _is_gasless_tx: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "isGaslessTx".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def is_gasless_tx(self, *args) -> Any:
+        return self._is_gasless_tx(*args)
+    
+    
     _is_p_prof_running: Method[Callable[..., Any]] = Method(
-        namespace + "_isPProfRunning", mungers=[default_root_munger]
+        namespace + "_" + "isPProfRunning".lstrip("$."), mungers=[default_root_munger]
     )
 
     def is_p_prof_running(self, *args) -> Any:
@@ -146,7 +162,7 @@ class DebugApi(Module):
     
     
     _mem_stats: Method[Callable[..., Any]] = Method(
-        namespace + "_memStats", mungers=[default_root_munger]
+        namespace + "_" + "memStats".lstrip("$."), mungers=[default_root_munger]
     )
 
     def mem_stats(self, *args) -> Any:
@@ -154,7 +170,7 @@ class DebugApi(Module):
     
     
     _metrics: Method[Callable[..., Any]] = Method(
-        namespace + "_metrics", mungers=[default_root_munger]
+        namespace + "_" + "metrics".lstrip("$."), mungers=[default_root_munger]
     )
 
     def metrics(self, *args) -> Any:
@@ -162,7 +178,7 @@ class DebugApi(Module):
     
     
     _mutex_profile: Method[Callable[..., Any]] = Method(
-        namespace + "_mutexProfile", mungers=[default_root_munger]
+        namespace + "_" + "mutexProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def mutex_profile(self, *args) -> Any:
@@ -170,7 +186,7 @@ class DebugApi(Module):
     
     
     _preimage: Method[Callable[..., Any]] = Method(
-        namespace + "_preimage", mungers=[default_root_munger]
+        namespace + "_" + "preimage".lstrip("$."), mungers=[default_root_munger]
     )
 
     def preimage(self, *args) -> Any:
@@ -178,7 +194,7 @@ class DebugApi(Module):
     
     
     _print_block: Method[Callable[..., Any]] = Method(
-        namespace + "_printBlock", mungers=[default_root_munger]
+        namespace + "_" + "printBlock".lstrip("$."), mungers=[default_root_munger]
     )
 
     def print_block(self, *args) -> Any:
@@ -186,7 +202,7 @@ class DebugApi(Module):
     
     
     _seed_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_seedHash", mungers=[default_root_munger]
+        namespace + "_" + "seedHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def seed_hash(self, *args) -> Any:
@@ -194,7 +210,7 @@ class DebugApi(Module):
     
     
     _set_block_profile_rate: Method[Callable[..., Any]] = Method(
-        namespace + "_setBlockProfileRate", mungers=[default_root_munger]
+        namespace + "_" + "setBlockProfileRate".lstrip("$."), mungers=[default_root_munger]
     )
 
     def set_block_profile_rate(self, *args) -> Any:
@@ -202,7 +218,7 @@ class DebugApi(Module):
     
     
     _set_gc_percent: Method[Callable[..., Any]] = Method(
-        namespace + "_setGcPercent", mungers=[default_root_munger]
+        namespace + "_" + "setGCPercent".lstrip("$."), mungers=[default_root_munger]
     )
 
     def set_gc_percent(self, *args) -> Any:
@@ -210,7 +226,7 @@ class DebugApi(Module):
     
     
     _set_head: Method[Callable[..., Any]] = Method(
-        namespace + "_setHead", mungers=[default_root_munger]
+        namespace + "_" + "setHead".lstrip("$."), mungers=[default_root_munger]
     )
 
     def set_head(self, *args) -> Any:
@@ -218,7 +234,7 @@ class DebugApi(Module):
     
     
     _set_mutex_profile_fraction: Method[Callable[..., Any]] = Method(
-        namespace + "_setMutexProfileFraction", mungers=[default_root_munger]
+        namespace + "_" + "setMutexProfileFraction".lstrip("$."), mungers=[default_root_munger]
     )
 
     def set_mutex_profile_fraction(self, *args) -> Any:
@@ -226,7 +242,7 @@ class DebugApi(Module):
     
     
     _set_vm_log_target: Method[Callable[..., Any]] = Method(
-        namespace + "_setVmLogTarget", mungers=[default_root_munger]
+        namespace + "_" + "setVMLogTarget".lstrip("$."), mungers=[default_root_munger]
     )
 
     def set_vm_log_target(self, *args) -> Any:
@@ -234,7 +250,7 @@ class DebugApi(Module):
     
     
     _stacks: Method[Callable[..., Any]] = Method(
-        namespace + "_stacks", mungers=[default_root_munger]
+        namespace + "_" + "stacks".lstrip("$."), mungers=[default_root_munger]
     )
 
     def stacks(self, *args) -> Any:
@@ -242,7 +258,7 @@ class DebugApi(Module):
     
     
     _standard_trace_bad_block_to_file: Method[Callable[..., Any]] = Method(
-        namespace + "_standardTraceBadBlockToFile", mungers=[default_root_munger]
+        namespace + "_" + "standardTraceBadBlockToFile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def standard_trace_bad_block_to_file(self, *args) -> Any:
@@ -250,7 +266,7 @@ class DebugApi(Module):
     
     
     _standard_trace_block_to_file: Method[Callable[..., Any]] = Method(
-        namespace + "_standardTraceBlockToFile", mungers=[default_root_munger]
+        namespace + "_" + "standardTraceBlockToFile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def standard_trace_block_to_file(self, *args) -> Any:
@@ -258,7 +274,7 @@ class DebugApi(Module):
     
     
     _start_collecting_trie_stats: Method[Callable[..., Any]] = Method(
-        namespace + "_startCollectingTrieStats", mungers=[default_root_munger]
+        namespace + "_" + "startCollectingTrieStats".lstrip("$."), mungers=[default_root_munger]
     )
 
     def start_collecting_trie_stats(self, *args) -> Any:
@@ -266,7 +282,7 @@ class DebugApi(Module):
     
     
     _start_contract_warm_up: Method[Callable[..., Any]] = Method(
-        namespace + "_startContractWarmUp", mungers=[default_root_munger]
+        namespace + "_" + "startContractWarmUp".lstrip("$."), mungers=[default_root_munger]
     )
 
     def start_contract_warm_up(self, *args) -> Any:
@@ -274,7 +290,7 @@ class DebugApi(Module):
     
     
     _start_cpu_profile: Method[Callable[..., Any]] = Method(
-        namespace + "_startCpuProfile", mungers=[default_root_munger]
+        namespace + "_" + "startCPUProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def start_cpu_profile(self, *args) -> Any:
@@ -282,7 +298,7 @@ class DebugApi(Module):
     
     
     _start_go_trace: Method[Callable[..., Any]] = Method(
-        namespace + "_startGoTrace", mungers=[default_root_munger]
+        namespace + "_" + "startGoTrace".lstrip("$."), mungers=[default_root_munger]
     )
 
     def start_go_trace(self, *args) -> Any:
@@ -290,7 +306,7 @@ class DebugApi(Module):
     
     
     _start_p_prof: Method[Callable[..., Any]] = Method(
-        namespace + "_startPProf", mungers=[default_root_munger]
+        namespace + "_" + "startPProf".lstrip("$."), mungers=[default_root_munger]
     )
 
     def start_p_prof(self, *args) -> Any:
@@ -298,7 +314,7 @@ class DebugApi(Module):
     
     
     _start_warm_up: Method[Callable[..., Any]] = Method(
-        namespace + "_startWarmUp", mungers=[default_root_munger]
+        namespace + "_" + "startWarmUp".lstrip("$."), mungers=[default_root_munger]
     )
 
     def start_warm_up(self, *args) -> Any:
@@ -306,7 +322,7 @@ class DebugApi(Module):
     
     
     _stop_cpu_profile: Method[Callable[..., Any]] = Method(
-        namespace + "_stopCpuProfile", mungers=[default_root_munger]
+        namespace + "_" + "stopCPUProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def stop_cpu_profile(self, *args) -> Any:
@@ -314,7 +330,7 @@ class DebugApi(Module):
     
     
     _stop_go_trace: Method[Callable[..., Any]] = Method(
-        namespace + "_stopGoTrace", mungers=[default_root_munger]
+        namespace + "_" + "stopGoTrace".lstrip("$."), mungers=[default_root_munger]
     )
 
     def stop_go_trace(self, *args) -> Any:
@@ -322,7 +338,7 @@ class DebugApi(Module):
     
     
     _stop_p_prof: Method[Callable[..., Any]] = Method(
-        namespace + "_stopPProf", mungers=[default_root_munger]
+        namespace + "_" + "stopPProf".lstrip("$."), mungers=[default_root_munger]
     )
 
     def stop_p_prof(self, *args) -> Any:
@@ -330,7 +346,7 @@ class DebugApi(Module):
     
     
     _stop_warm_up: Method[Callable[..., Any]] = Method(
-        namespace + "_stopWarmUp", mungers=[default_root_munger]
+        namespace + "_" + "stopWarmUp".lstrip("$."), mungers=[default_root_munger]
     )
 
     def stop_warm_up(self, *args) -> Any:
@@ -338,7 +354,7 @@ class DebugApi(Module):
     
     
     _storage_range_at: Method[Callable[..., Any]] = Method(
-        namespace + "_storageRangeAt", mungers=[default_root_munger]
+        namespace + "_" + "storageRangeAt".lstrip("$."), mungers=[default_root_munger]
     )
 
     def storage_range_at(self, *args) -> Any:
@@ -346,7 +362,7 @@ class DebugApi(Module):
     
     
     _trace_bad_block: Method[Callable[..., Any]] = Method(
-        namespace + "_traceBadBlock", mungers=[default_root_munger]
+        namespace + "_" + "traceBadBlock".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_bad_block(self, *args) -> Any:
@@ -354,7 +370,7 @@ class DebugApi(Module):
     
     
     _trace_block: Method[Callable[..., Any]] = Method(
-        namespace + "_traceBlock", mungers=[default_root_munger]
+        namespace + "_" + "traceBlock".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_block(self, *args) -> Any:
@@ -362,7 +378,7 @@ class DebugApi(Module):
     
     
     _trace_block_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_traceBlockByHash", mungers=[default_root_munger]
+        namespace + "_" + "traceBlockByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_block_by_hash(self, *args) -> Any:
@@ -370,7 +386,7 @@ class DebugApi(Module):
     
     
     _trace_block_by_number: Method[Callable[..., Any]] = Method(
-        namespace + "_traceBlockByNumber", mungers=[default_root_munger]
+        namespace + "_" + "traceBlockByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_block_by_number(self, *args) -> Any:
@@ -378,7 +394,7 @@ class DebugApi(Module):
     
     
     _trace_block_by_number_range: Method[Callable[..., Any]] = Method(
-        namespace + "_traceBlockByNumberRange", mungers=[default_root_munger]
+        namespace + "_" + "traceBlockByNumberRange".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_block_by_number_range(self, *args) -> Any:
@@ -386,7 +402,7 @@ class DebugApi(Module):
     
     
     _trace_block_from_file: Method[Callable[..., Any]] = Method(
-        namespace + "_traceBlockFromFile", mungers=[default_root_munger]
+        namespace + "_" + "traceBlockFromFile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_block_from_file(self, *args) -> Any:
@@ -394,7 +410,7 @@ class DebugApi(Module):
     
     
     _trace_call: Method[Callable[..., Any]] = Method(
-        namespace + "_traceCall", mungers=[default_root_munger]
+        namespace + "_" + "traceCall".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_call(self, *args) -> Any:
@@ -402,7 +418,7 @@ class DebugApi(Module):
     
     
     _trace_chain: Method[Callable[..., Any]] = Method(
-        namespace + "_traceChain", mungers=[default_root_munger]
+        namespace + "_" + "traceChain".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_chain(self, *args) -> Any:
@@ -410,7 +426,7 @@ class DebugApi(Module):
     
     
     _trace_transaction: Method[Callable[..., Any]] = Method(
-        namespace + "_traceTransaction", mungers=[default_root_munger]
+        namespace + "_" + "traceTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     def trace_transaction(self, *args) -> Any:
@@ -418,7 +434,7 @@ class DebugApi(Module):
     
     
     _verbosity: Method[Callable[..., Any]] = Method(
-        namespace + "_verbosity", mungers=[default_root_munger]
+        namespace + "_" + "verbosity".lstrip("$."), mungers=[default_root_munger]
     )
 
     def verbosity(self, *args) -> Any:
@@ -426,7 +442,7 @@ class DebugApi(Module):
     
     
     _verbosity_by_id: Method[Callable[..., Any]] = Method(
-        namespace + "_verbosityById", mungers=[default_root_munger]
+        namespace + "_" + "verbosityByID".lstrip("$."), mungers=[default_root_munger]
     )
 
     def verbosity_by_id(self, *args) -> Any:
@@ -434,7 +450,7 @@ class DebugApi(Module):
     
     
     _verbosity_by_name: Method[Callable[..., Any]] = Method(
-        namespace + "_verbosityByName", mungers=[default_root_munger]
+        namespace + "_" + "verbosityByName".lstrip("$."), mungers=[default_root_munger]
     )
 
     def verbosity_by_name(self, *args) -> Any:
@@ -442,7 +458,7 @@ class DebugApi(Module):
     
     
     _vmodule: Method[Callable[..., Any]] = Method(
-        namespace + "_vmodule", mungers=[default_root_munger]
+        namespace + "_" + "vmodule".lstrip("$."), mungers=[default_root_munger]
     )
 
     def vmodule(self, *args) -> Any:
@@ -450,7 +466,7 @@ class DebugApi(Module):
     
     
     _write_block_profile: Method[Callable[..., Any]] = Method(
-        namespace + "_writeBlockProfile", mungers=[default_root_munger]
+        namespace + "_" + "writeBlockProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def write_block_profile(self, *args) -> Any:
@@ -458,7 +474,7 @@ class DebugApi(Module):
     
     
     _write_mem_profile: Method[Callable[..., Any]] = Method(
-        namespace + "_writeMemProfile", mungers=[default_root_munger]
+        namespace + "_" + "writeMemProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def write_mem_profile(self, *args) -> Any:
@@ -466,7 +482,7 @@ class DebugApi(Module):
     
     
     _write_mutex_profile: Method[Callable[..., Any]] = Method(
-        namespace + "_writeMutexProfile", mungers=[default_root_munger]
+        namespace + "_" + "writeMutexProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     def write_mutex_profile(self, *args) -> Any:
@@ -479,7 +495,7 @@ class AsyncDebugApi(Module):
     
     
     _backtrace_at: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_backtraceAt", mungers=[default_root_munger]
+        namespace + "_" + "backtraceAt".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def backtrace_at(self, *args) -> Any:
@@ -487,7 +503,7 @@ class AsyncDebugApi(Module):
     
     
     _block_profile: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_blockProfile", mungers=[default_root_munger]
+        namespace + "_" + "blockProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def block_profile(self, *args) -> Any:
@@ -495,7 +511,7 @@ class AsyncDebugApi(Module):
     
     
     _chaindb_compact: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_chaindbCompact", mungers=[default_root_munger]
+        namespace + "_" + "chaindbCompact".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def chaindb_compact(self, *args) -> Any:
@@ -503,7 +519,7 @@ class AsyncDebugApi(Module):
     
     
     _chaindb_property: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_chaindbProperty", mungers=[default_root_munger]
+        namespace + "_" + "chaindbProperty".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def chaindb_property(self, *args) -> Any:
@@ -511,7 +527,7 @@ class AsyncDebugApi(Module):
     
     
     _cpu_profile: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_cpuProfile", mungers=[default_root_munger]
+        namespace + "_" + "cpuProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def cpu_profile(self, *args) -> Any:
@@ -519,7 +535,7 @@ class AsyncDebugApi(Module):
     
     
     _dump_block: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_dumpBlock", mungers=[default_root_munger]
+        namespace + "_" + "dumpBlock".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def dump_block(self, *args) -> Any:
@@ -527,7 +543,7 @@ class AsyncDebugApi(Module):
     
     
     _dump_state_trie: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_dumpStateTrie", mungers=[default_root_munger]
+        namespace + "_" + "dumpStateTrie".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def dump_state_trie(self, *args) -> Any:
@@ -535,15 +551,23 @@ class AsyncDebugApi(Module):
     
     
     _free_os_memory: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_freeOsMemory", mungers=[default_root_munger]
+        namespace + "_" + "freeOSMemory".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def free_os_memory(self, *args) -> Any:
         return await self._free_os_memory(*args)
     
     
+    _gasless_info: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "gaslessInfo".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def gasless_info(self, *args) -> Any:
+        return await self._gasless_info(*args)
+    
+    
     _gc_stats: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_gcStats", mungers=[default_root_munger]
+        namespace + "_" + "gcStats".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def gc_stats(self, *args) -> Any:
@@ -551,7 +575,7 @@ class AsyncDebugApi(Module):
     
     
     _get_bad_blocks: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBadBlocks", mungers=[default_root_munger]
+        namespace + "_" + "getBadBlocks".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_bad_blocks(self, *args) -> Any:
@@ -559,7 +583,7 @@ class AsyncDebugApi(Module):
     
     
     _get_block_rlp: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockRlp", mungers=[default_root_munger]
+        namespace + "_" + "getBlockRlp".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_rlp(self, *args) -> Any:
@@ -567,7 +591,7 @@ class AsyncDebugApi(Module):
     
     
     _get_modified_accounts_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getModifiedAccountsByHash", mungers=[default_root_munger]
+        namespace + "_" + "getModifiedAccountsByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_modified_accounts_by_hash(self, *args) -> Any:
@@ -575,7 +599,7 @@ class AsyncDebugApi(Module):
     
     
     _get_modified_accounts_by_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getModifiedAccountsByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getModifiedAccountsByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_modified_accounts_by_number(self, *args) -> Any:
@@ -583,7 +607,7 @@ class AsyncDebugApi(Module):
     
     
     _get_modified_storage_nodes_by_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getModifiedStorageNodesByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getModifiedStorageNodesByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_modified_storage_nodes_by_number(self, *args) -> Any:
@@ -591,15 +615,23 @@ class AsyncDebugApi(Module):
     
     
     _go_trace: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_goTrace", mungers=[default_root_munger]
+        namespace + "_" + "goTrace".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def go_trace(self, *args) -> Any:
         return await self._go_trace(*args)
     
     
+    _is_gasless_tx: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "isGaslessTx".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def is_gasless_tx(self, *args) -> Any:
+        return await self._is_gasless_tx(*args)
+    
+    
     _is_p_prof_running: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_isPProfRunning", mungers=[default_root_munger]
+        namespace + "_" + "isPProfRunning".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def is_p_prof_running(self, *args) -> Any:
@@ -607,7 +639,7 @@ class AsyncDebugApi(Module):
     
     
     _mem_stats: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_memStats", mungers=[default_root_munger]
+        namespace + "_" + "memStats".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def mem_stats(self, *args) -> Any:
@@ -615,7 +647,7 @@ class AsyncDebugApi(Module):
     
     
     _metrics: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_metrics", mungers=[default_root_munger]
+        namespace + "_" + "metrics".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def metrics(self, *args) -> Any:
@@ -623,7 +655,7 @@ class AsyncDebugApi(Module):
     
     
     _mutex_profile: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_mutexProfile", mungers=[default_root_munger]
+        namespace + "_" + "mutexProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def mutex_profile(self, *args) -> Any:
@@ -631,7 +663,7 @@ class AsyncDebugApi(Module):
     
     
     _preimage: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_preimage", mungers=[default_root_munger]
+        namespace + "_" + "preimage".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def preimage(self, *args) -> Any:
@@ -639,7 +671,7 @@ class AsyncDebugApi(Module):
     
     
     _print_block: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_printBlock", mungers=[default_root_munger]
+        namespace + "_" + "printBlock".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def print_block(self, *args) -> Any:
@@ -647,7 +679,7 @@ class AsyncDebugApi(Module):
     
     
     _seed_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_seedHash", mungers=[default_root_munger]
+        namespace + "_" + "seedHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def seed_hash(self, *args) -> Any:
@@ -655,7 +687,7 @@ class AsyncDebugApi(Module):
     
     
     _set_block_profile_rate: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_setBlockProfileRate", mungers=[default_root_munger]
+        namespace + "_" + "setBlockProfileRate".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def set_block_profile_rate(self, *args) -> Any:
@@ -663,7 +695,7 @@ class AsyncDebugApi(Module):
     
     
     _set_gc_percent: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_setGcPercent", mungers=[default_root_munger]
+        namespace + "_" + "setGCPercent".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def set_gc_percent(self, *args) -> Any:
@@ -671,7 +703,7 @@ class AsyncDebugApi(Module):
     
     
     _set_head: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_setHead", mungers=[default_root_munger]
+        namespace + "_" + "setHead".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def set_head(self, *args) -> Any:
@@ -679,7 +711,7 @@ class AsyncDebugApi(Module):
     
     
     _set_mutex_profile_fraction: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_setMutexProfileFraction", mungers=[default_root_munger]
+        namespace + "_" + "setMutexProfileFraction".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def set_mutex_profile_fraction(self, *args) -> Any:
@@ -687,7 +719,7 @@ class AsyncDebugApi(Module):
     
     
     _set_vm_log_target: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_setVmLogTarget", mungers=[default_root_munger]
+        namespace + "_" + "setVMLogTarget".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def set_vm_log_target(self, *args) -> Any:
@@ -695,7 +727,7 @@ class AsyncDebugApi(Module):
     
     
     _stacks: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_stacks", mungers=[default_root_munger]
+        namespace + "_" + "stacks".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def stacks(self, *args) -> Any:
@@ -703,7 +735,7 @@ class AsyncDebugApi(Module):
     
     
     _standard_trace_bad_block_to_file: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_standardTraceBadBlockToFile", mungers=[default_root_munger]
+        namespace + "_" + "standardTraceBadBlockToFile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def standard_trace_bad_block_to_file(self, *args) -> Any:
@@ -711,7 +743,7 @@ class AsyncDebugApi(Module):
     
     
     _standard_trace_block_to_file: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_standardTraceBlockToFile", mungers=[default_root_munger]
+        namespace + "_" + "standardTraceBlockToFile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def standard_trace_block_to_file(self, *args) -> Any:
@@ -719,7 +751,7 @@ class AsyncDebugApi(Module):
     
     
     _start_collecting_trie_stats: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_startCollectingTrieStats", mungers=[default_root_munger]
+        namespace + "_" + "startCollectingTrieStats".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def start_collecting_trie_stats(self, *args) -> Any:
@@ -727,7 +759,7 @@ class AsyncDebugApi(Module):
     
     
     _start_contract_warm_up: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_startContractWarmUp", mungers=[default_root_munger]
+        namespace + "_" + "startContractWarmUp".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def start_contract_warm_up(self, *args) -> Any:
@@ -735,7 +767,7 @@ class AsyncDebugApi(Module):
     
     
     _start_cpu_profile: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_startCpuProfile", mungers=[default_root_munger]
+        namespace + "_" + "startCPUProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def start_cpu_profile(self, *args) -> Any:
@@ -743,7 +775,7 @@ class AsyncDebugApi(Module):
     
     
     _start_go_trace: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_startGoTrace", mungers=[default_root_munger]
+        namespace + "_" + "startGoTrace".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def start_go_trace(self, *args) -> Any:
@@ -751,7 +783,7 @@ class AsyncDebugApi(Module):
     
     
     _start_p_prof: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_startPProf", mungers=[default_root_munger]
+        namespace + "_" + "startPProf".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def start_p_prof(self, *args) -> Any:
@@ -759,7 +791,7 @@ class AsyncDebugApi(Module):
     
     
     _start_warm_up: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_startWarmUp", mungers=[default_root_munger]
+        namespace + "_" + "startWarmUp".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def start_warm_up(self, *args) -> Any:
@@ -767,7 +799,7 @@ class AsyncDebugApi(Module):
     
     
     _stop_cpu_profile: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_stopCpuProfile", mungers=[default_root_munger]
+        namespace + "_" + "stopCPUProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def stop_cpu_profile(self, *args) -> Any:
@@ -775,7 +807,7 @@ class AsyncDebugApi(Module):
     
     
     _stop_go_trace: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_stopGoTrace", mungers=[default_root_munger]
+        namespace + "_" + "stopGoTrace".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def stop_go_trace(self, *args) -> Any:
@@ -783,7 +815,7 @@ class AsyncDebugApi(Module):
     
     
     _stop_p_prof: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_stopPProf", mungers=[default_root_munger]
+        namespace + "_" + "stopPProf".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def stop_p_prof(self, *args) -> Any:
@@ -791,7 +823,7 @@ class AsyncDebugApi(Module):
     
     
     _stop_warm_up: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_stopWarmUp", mungers=[default_root_munger]
+        namespace + "_" + "stopWarmUp".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def stop_warm_up(self, *args) -> Any:
@@ -799,7 +831,7 @@ class AsyncDebugApi(Module):
     
     
     _storage_range_at: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_storageRangeAt", mungers=[default_root_munger]
+        namespace + "_" + "storageRangeAt".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def storage_range_at(self, *args) -> Any:
@@ -807,7 +839,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_bad_block: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceBadBlock", mungers=[default_root_munger]
+        namespace + "_" + "traceBadBlock".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_bad_block(self, *args) -> Any:
@@ -815,7 +847,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_block: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceBlock", mungers=[default_root_munger]
+        namespace + "_" + "traceBlock".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_block(self, *args) -> Any:
@@ -823,7 +855,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_block_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceBlockByHash", mungers=[default_root_munger]
+        namespace + "_" + "traceBlockByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_block_by_hash(self, *args) -> Any:
@@ -831,7 +863,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_block_by_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceBlockByNumber", mungers=[default_root_munger]
+        namespace + "_" + "traceBlockByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_block_by_number(self, *args) -> Any:
@@ -839,7 +871,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_block_by_number_range: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceBlockByNumberRange", mungers=[default_root_munger]
+        namespace + "_" + "traceBlockByNumberRange".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_block_by_number_range(self, *args) -> Any:
@@ -847,7 +879,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_block_from_file: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceBlockFromFile", mungers=[default_root_munger]
+        namespace + "_" + "traceBlockFromFile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_block_from_file(self, *args) -> Any:
@@ -855,7 +887,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_call: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceCall", mungers=[default_root_munger]
+        namespace + "_" + "traceCall".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_call(self, *args) -> Any:
@@ -863,7 +895,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_chain: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceChain", mungers=[default_root_munger]
+        namespace + "_" + "traceChain".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_chain(self, *args) -> Any:
@@ -871,7 +903,7 @@ class AsyncDebugApi(Module):
     
     
     _trace_transaction: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_traceTransaction", mungers=[default_root_munger]
+        namespace + "_" + "traceTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def trace_transaction(self, *args) -> Any:
@@ -879,7 +911,7 @@ class AsyncDebugApi(Module):
     
     
     _verbosity: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_verbosity", mungers=[default_root_munger]
+        namespace + "_" + "verbosity".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def verbosity(self, *args) -> Any:
@@ -887,7 +919,7 @@ class AsyncDebugApi(Module):
     
     
     _verbosity_by_id: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_verbosityById", mungers=[default_root_munger]
+        namespace + "_" + "verbosityByID".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def verbosity_by_id(self, *args) -> Any:
@@ -895,7 +927,7 @@ class AsyncDebugApi(Module):
     
     
     _verbosity_by_name: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_verbosityByName", mungers=[default_root_munger]
+        namespace + "_" + "verbosityByName".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def verbosity_by_name(self, *args) -> Any:
@@ -903,7 +935,7 @@ class AsyncDebugApi(Module):
     
     
     _vmodule: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_vmodule", mungers=[default_root_munger]
+        namespace + "_" + "vmodule".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def vmodule(self, *args) -> Any:
@@ -911,7 +943,7 @@ class AsyncDebugApi(Module):
     
     
     _write_block_profile: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_writeBlockProfile", mungers=[default_root_munger]
+        namespace + "_" + "writeBlockProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def write_block_profile(self, *args) -> Any:
@@ -919,7 +951,7 @@ class AsyncDebugApi(Module):
     
     
     _write_mem_profile: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_writeMemProfile", mungers=[default_root_munger]
+        namespace + "_" + "writeMemProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def write_mem_profile(self, *args) -> Any:
@@ -927,7 +959,7 @@ class AsyncDebugApi(Module):
     
     
     _write_mutex_profile: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_writeMutexProfile", mungers=[default_root_munger]
+        namespace + "_" + "writeMutexProfile".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def write_mutex_profile(self, *args) -> Any:

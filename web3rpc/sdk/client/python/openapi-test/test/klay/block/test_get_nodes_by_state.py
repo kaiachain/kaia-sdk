@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from web3 import Web3
 from web3py_ext import extend  # noqa: F401  (adds the klay namespace)
-from base.constants import BAOBAB_URL
+from base.constants import KAIROS_URL
 
 # klay_getNodesByState is only available after the Permissionless hardfork
 # (Kaia v3.0.0). Kairos has it; mainnet gets it with the v3 upgrade.
@@ -14,7 +14,7 @@ ADDRESS = re.compile(r"^0x[0-9a-fA-F]{40}$")
 class TestKlayGetNodesByState(TestCase):
 
     def setUp(self) -> None:
-        self.w3 = Web3(Web3.HTTPProvider(BAOBAB_URL))
+        self.w3 = Web3(Web3.HTTPProvider(KAIROS_URL))
 
     def assertNodeRecord(self, address, record):
         self.assertRegex(address, ADDRESS)

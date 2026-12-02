@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from web3 import Web3
 from web3py_ext import extend  # noqa: F401  (adds the klay namespace)
-from base.constants import BAOBAB_URL
+from base.constants import KAIROS_URL
 
 # Response fields added in Kaia v3.0.0 (Permissionless hardfork). These run
 # against Kairos; mainnet returns them once it upgrades to v3.0.0.
@@ -17,7 +17,7 @@ def as_hex(value):
 class TestKlayPermissionlessFields(TestCase):
 
     def setUp(self) -> None:
-        self.w3 = Web3(Web3.HTTPProvider(BAOBAB_URL))
+        self.w3 = Web3(Web3.HTTPProvider(KAIROS_URL))
 
     def test_header_has_vrank(self):
         header = self.w3.klay.get_header_by_number("latest")
@@ -52,7 +52,7 @@ class TestKlayPermissionlessFields(TestCase):
 class TestKlayV3BehaviourChanges(TestCase):
 
     def setUp(self) -> None:
-        self.w3 = Web3(Web3.HTTPProvider(BAOBAB_URL))
+        self.w3 = Web3(Web3.HTTPProvider(KAIROS_URL))
 
     def test_params_and_chain_config_reject_future_block(self):
         future = self.w3.eth.block_number + 100000

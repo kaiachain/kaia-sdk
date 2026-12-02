@@ -1,10 +1,10 @@
 const OpenSdk = require("opensdk-javascript");
 const { expect } = require("@jest/globals");
-const { BAOBAB_RPC } = require("../../constant");
+const { KAIROS_RPC } = require("../../constant");
 
 // Response fields added in Kaia v3.0.0 (Permissionless hardfork). These run
 // against Kairos; mainnet returns them once it upgrades to v3.0.0.
-const sdk = new OpenSdk(new OpenSdk.ApiClient(BAOBAB_RPC));
+const sdk = new OpenSdk(new OpenSdk.ApiClient(KAIROS_RPC));
 
 const call = (fn, ...args) => new Promise((resolve, reject) => {
     fn(...args, (error, data) => (error ? reject(error) : resolve(data)));

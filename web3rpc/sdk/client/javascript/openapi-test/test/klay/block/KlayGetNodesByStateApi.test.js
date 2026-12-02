@@ -1,10 +1,10 @@
 const OpenSdk = require("opensdk-javascript");
 const { expect } = require("@jest/globals");
-const { BAOBAB_RPC } = require("../../constant");
+const { KAIROS_RPC } = require("../../constant");
 
 // klay_getNodesByState is only available after the Permissionless hardfork
 // (Kaia v3.0.0). Kairos has it; mainnet gets it with the v3 upgrade.
-const sdk = new OpenSdk(new OpenSdk.ApiClient(BAOBAB_RPC));
+const sdk = new OpenSdk(new OpenSdk.ApiClient(KAIROS_RPC));
 
 const STATES = ["Registered", "CandReady", "CandTesting", "ValInactive", "ValReady", "ValActive", "ValPaused", "ValExiting"];
 

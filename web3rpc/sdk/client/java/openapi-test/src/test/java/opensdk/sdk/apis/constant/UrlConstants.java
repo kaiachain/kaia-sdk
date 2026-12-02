@@ -4,7 +4,9 @@ public class UrlConstants {
 
     private UrlConstants() {}
 
-    public static final String BAOBAB_RPC = System.getenv().getOrDefault("BAOBAB_RPC", "https://public-en-kairos.node.kaia.io");
+    // KAIROS_RPC is the name to use. BAOBAB_RPC (the testnet's old name) still works.
+    public static final String KAIROS_RPC = System.getenv().getOrDefault("KAIROS_RPC", System.getenv().getOrDefault("BAOBAB_RPC", "https://public-en-kairos.node.kaia.io"));
+    public static final String BAOBAB_RPC = KAIROS_RPC;
 
     public static final String RPC = System.getenv().getOrDefault("RPC", "https://public-en-kairos.node.kaia.io");
 

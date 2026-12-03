@@ -2161,16 +2161,16 @@ components:
         }
     StateOverrideSet:
       type: object
-      description: The state override set is an optional address-to-state mapping, where each entry specifies some state to be ephemerally overridden prior to executing the call.
+      description: The state override set is an optional address-to-state mapping, where each entry specifies some state to be ephemerally overridden prior to executing the call. The object is keyed by account address, and each value is an object with the fields below, for example `{"0x46eda75e7ca73cb1c2f83c3927211655420dbc44":{"balance":"0xde0b6b3a7640000"}}`.
       properties:
         balance:
-          type: integer
-          format: int64
-          description: (optional) Fake balance to set for the account before executing the call.
+          type: string
+          format: hex
+          description: (optional) Fake balance to set for the account before executing the call, as a hexadecimal string. A JSON number is rejected.
         nonce:
-          type: integer
-          format: int64
-          description: (optional) Fake nonce to set for the account before executing the call.
+          type: string
+          format: hex
+          description: (optional) Fake nonce to set for the account before executing the call, as a hexadecimal string. A JSON number is rejected.
         code:
           type: string
           format: DATA
@@ -2180,4 +2180,4 @@ components:
           description: (optional) Fake key-value mapping to override all slots in the account storage before executing the call.
         stateDiff:
           type: object
-          description: (optional) Fake key-value mapping to override individual slots in the account storage before executing the call.
+          description: (optional) Fake key-value mapping to override individual slots in the account storage before executing the call. Cannot be used together with `state` for the same account.

@@ -51,12 +51,13 @@ paths:
 
       responses:
         200:
-          description: The detail tracing infomation
+          description: The trace of the call. Its shape depends on the tracer.
           content:
             application/json:
               schema:
                 allOf:
                   - $ref: "../../../components/responses/JsonRpcResponse.yaml#/components/schemas/JsonRpcResponse"
+                  - $ref: "#/components/schemas/DebugTraceCallResp"
 
       x-codeSamples:
         - lang: "Shell"
@@ -99,6 +100,33 @@ components:
               - "latest"
               - {"tracer":"fastCallTracer","tracerConfig":{"onlyTopCall":true},"stateOverrides":{"0x46eda75e7ca73cb1c2f83c3927211655420dbc44":{"balance":"0xde0b6b3a7640000"}}}
 
+    DebugTraceCallResp:
+      type: object
+      properties:
+        result:
+          description: |
+            The trace of the call. Its shape depends on the tracer in the tracing options.
+
+            - No tracer. An object with `gas`, `failed`, `returnValue` and `structLogs`, the same as `debug_traceTransaction`.
+            - `callTracer` or `fastCallTracer`. A call frame object with `type`, `from`, `to`, `value`, `gas`, `gasUsed`, `input` and `output`. A reverted call also has `error`, `revertReason` and `reverted`. Inner calls are listed under `calls`, unless `onlyTopCall` is set.
+            - `revertTracer`. The revert reason as a string.
+          example: {
+            "from": "0x0000000000000000000000000000000000000000",
+            "gas": "0x1dcd6500",
+            "gasUsed": "0x5596",
+            "to": "0x46eda75e7ca73cb1c2f83c3927211655420dbc44",
+            "input": "0x3fb5c1cb00000000000000000000000000000000000000000000000000000000000003e7",
+            "output": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e6e756d62657220746f6f20626967000000000000000000000000000000000000",
+            "error": "execution reverted",
+            "revertReason": "number too big",
+            "reverted": {
+              "contract": "0x46eda75e7ca73cb1c2f83c3927211655420dbc44",
+              "message": "number too big"
+            },
+            "value": "0x0",
+            "type": "CALL"
+          }
+
     DebugTraceCallTracingOptions:
       title: DebugTraceCallTracingOptions
       description: Tracing options for debug_traceCall. Accepts the same options as other trace APIs, plus stateOverrides.
@@ -107,6 +135,6 @@ components:
         - type: object
           properties:
             stateOverrides:
-              description: (optional) Address-to-state mapping of state to override ephemerally before executing the call.
+              description: (optional) Address-to-state mapping of state to override ephemerally before executing the call. The object is keyed by account address, and each value is an object with the fields below.
               allOf:
                 - $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/StateOverrideSet"

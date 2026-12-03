@@ -138,7 +138,7 @@ components:
     BlockTag:
       title: BlockTag
       type: string
-      description: The block tag [latest, pending, earliest]. Since Kaia v3.0.0, `pending` behaves as `latest` on all node types, except that `eth_getTransactionCount` and `kaia_getTransactionCount` with `pending` still count transactions in the transaction pool.
+      description: The block tag [latest, pending, earliest]. Since Kaia v3.0.0, `pending` behaves as `latest` on all node types for state and block queries, except that `eth_getTransactionCount` and `kaia_getTransactionCount` with `pending` still count transactions in the transaction pool. Some methods do not accept `pending`. `kaia_getCommittee` and `kaia_getCommitteeSize` reject it, `kaia_getStakingInfo` and `kaia_getBlockWithConsensusInfoByNumber` fail with it, and `kaia_getCouncil`, `kaia_getCouncilSize` and `kaia_getNodesByState` treat it as the block after the latest one. Use `latest` with these methods.
 
     BlockHash:
       title: BlockHash

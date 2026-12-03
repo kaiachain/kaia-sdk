@@ -89,11 +89,18 @@ components:
         result:
           type: object
           example: {
-            EthTxType: true,
-            Istanbul: true,
-            KIP103: false,
-            Kore: true,
-            London: true,
-            Magma: true,
-            Mantle: false
+            ChainID: 1001,
+            IsCancun: true,
+            IsEthTxType: true,
+            IsIstanbul: true,
+            IsKIP103: false,
+            IsKaia: true,
+            IsKore: true,
+            IsLondon: true,
+            IsMagma: true,
+            IsOsaka: true,
+            IsPermissionless: true,
+            IsPrague: true,
+            IsRandao: true,
+            IsShanghai: true
           }

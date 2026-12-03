@@ -51,3 +51,17 @@ so methods with the same name in different namespaces can clash.
    again.
 5. Check that no existing function or class in the generated clients was
    renamed.
+
+## Parameters are written twice
+Each method lists its arguments under `parameters` (`in: query`) and again in
+the `requestBody`. The code generators read `parameters` to build the function
+arguments of the SDK clients. The request body is the real JSON-RPC payload.
+
+The docs build (`documentation/scripts.js`) removes the `parameters` block, so
+the API reference shows only the body. It finds the block with a pattern that
+allows only these characters between `parameters:` and `requestBody:`: letters,
+digits, spaces, and `. - _ : , " $ ' # / ( ) \ < >` and the backtick. A
+parameter description with any other character, for example `[`, `]`, `;`,
+`*` or `|`, keeps the block in the docs, and the page then shows query fields
+that do not change the request body. After editing a parameter, bundle the
+docs and check that no `in: query` is left in the output.

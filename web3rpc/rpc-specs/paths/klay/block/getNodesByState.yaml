@@ -25,7 +25,7 @@ paths:
 
         *This method is available only on permissionless networks. Querying a block before the Permissionless hardfork returns an error.*
 
-        *This method reads the node states from the state at the queried block. Non-archive (pruned) nodes only retain recent state, so querying historical blocks requires an archive node; otherwise it fails with a "missing trie node" error.*
+        *This method reads the node states from the state of the block before the queried block. Non-archive (pruned) nodes only retain recent state, so querying historical blocks requires an archive node; otherwise it fails with a "missing trie node" error.*
 
         **JSONRPC:** `klay_getNodesByState`
       tags:
@@ -40,7 +40,7 @@ paths:
             $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
         - name: states
           in: query
-          description: Array of lifecycle states to include. Pass an empty array (`[]`) to return nodes in all states. This argument is required; omitting it returns an error.
+          description: Array of lifecycle states to include. Pass an empty array to return nodes in all states. This argument is required, omitting it returns an error.
           required: true
           schema:
             type: array

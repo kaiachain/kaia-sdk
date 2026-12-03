@@ -43,7 +43,7 @@ paths:
 
       responses:
         200:
-          description: Object - Map of validator address to its Consensus Failure Score.
+          description: Object - Map of candidate address to its Candidate Failure Score.
           content:
             application/json:
               schema:
@@ -92,7 +92,7 @@ components:
           description: Map of candidate address to its cumulative Candidate Failure Score within the VRank epoch.
           additionalProperties:
             type: number
-            description: Consensus Failure Score for the validator.
+            description: Candidate Failure Score for the candidate.
           example:
             "0x207e38864b45a538733741dc1ff92eff9d1a6159": 0
             "0x300dde981e7c3bb232b9051c1d479b3c0eb12bb1": 1

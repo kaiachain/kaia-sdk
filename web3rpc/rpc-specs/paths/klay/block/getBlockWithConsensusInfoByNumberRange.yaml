@@ -27,13 +27,13 @@ paths:
       parameters:
         - name: startBlockNumber
           in: query
-          description: The first block number of the range (inclusive).
+          description: The first block number of the range (inclusive). Use a block number or "earliest". The tags "latest" and "pending" are not accepted and return an error.
           required: true
           schema:
             $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
         - name: endBlockNumber
           in: query
-          description: The last block number of the range (inclusive). It must not be smaller than startBlockNumber, must not be larger than the latest block, and the range must not exceed 50 blocks.
+          description: The last block number of the range (inclusive). Use a block number, the tags "latest" and "pending" are not accepted. It must not be smaller than startBlockNumber, must not be larger than the latest block, and the range must not exceed 50 blocks.
           required: true
           schema:
             $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"

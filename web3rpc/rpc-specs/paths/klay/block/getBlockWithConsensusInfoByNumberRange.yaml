@@ -90,6 +90,7 @@ components:
                 $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
               EndBlockNumber:
                 $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
+          example: ["0x1", "0x2"]
 
     KlayGetBlockWithConsensusInfoByNumberRangeResp:
       type: object

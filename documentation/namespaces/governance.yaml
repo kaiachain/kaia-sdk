@@ -21,6 +21,8 @@ paths:
   # governance
   /governance/chainConfig:
     $ref: ../../web3rpc/rpc-specs/paths/governance/chainConfig.yaml#/paths/~1governance~1chainConfig
+  /governance/getParams:
+    $ref: ../../web3rpc/rpc-specs/paths/governance/getParams.yaml#/paths/~1governance~1getParams
   /governance/getStakingInfo:
     $ref: ../../web3rpc/rpc-specs/paths/governance/getStakingInfo.yaml#/paths/~1governance~1getStakingInfo
   /governance/idxCache:

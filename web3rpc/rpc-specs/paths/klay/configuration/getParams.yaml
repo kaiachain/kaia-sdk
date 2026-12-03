@@ -13,7 +13,7 @@ paths:
   /klay/configuration/getParams:
     post:
       operationId: $getParams
-      summary: "klay_getParams"
+      summary: "[Configuration] klay_getParams"
       description: |
        Returns the governance parameters effective at the given block.
 

@@ -64,6 +64,35 @@ components:
                 </tr>
               </tbody>
             </table>
+        tracerConfig:
+          $ref: "#/components/schemas/TracerConfig"
+
+    TracerConfig:
+      title: TracerConfig
+      type: object
+      description: Configuration for the selected tracer.
+      properties:
+        onlyTopCall:
+          type: boolean
+          default: false
+          description: Traces only the top-level call when true. Supported by callTracer and fastCallTracer.
+        withLog:
+          type: boolean
+          default: false
+          description: Includes emitted logs in the call frames when true. Supported by callTracer and fastCallTracer.
+        diffMode:
+          type: boolean
+          default: false
+          description: Returns the pre-state and post-state differences when true. Supported by prestateTracer.
+        disableCode:
+          type: boolean
+          default: false
+          description: Omits contract code from the result when true. Supported by prestateTracer.
+        disableStorage:
+          type: boolean
+          default: false
+          description: Omits storage from the result when true. Supported by prestateTracer.
+
     TracerCallObject:
       title: TracerCallObject
       type: object
@@ -109,7 +138,7 @@ components:
     BlockTag:
       title: BlockTag
       type: string
-      description: the block tag [latest, pending, earliest]
+      description: The block tag [latest, pending, earliest]. Since Kaia v3.0.0, `pending` behaves as `latest` on all node types for state and block queries, except that `eth_getTransactionCount` and `kaia_getTransactionCount` with `pending` still count transactions in the transaction pool. Some methods do not accept `pending`. `kaia_getCommittee` and `kaia_getCommitteeSize` reject it, `kaia_getStakingInfo` and `kaia_getBlockWithConsensusInfoByNumber` fail with it, and `kaia_getCouncil`, `kaia_getCouncilSize` and `kaia_getNodesByState` treat it as the block after the latest one. Use `latest` with these methods.
 
     BlockHash:
       title: BlockHash
@@ -278,6 +307,10 @@ components:
             type: string
             format: hex
             description: The base fee per gas. It has a meaningful value when EthTxTypeCompatible and Magma hardforks are activated.
+        vrank:
+            type: string
+            format: DATA
+            description: RLP-encoded VRank payload of KIP-227 (`Report` address list, `ParentRound`, `ParentCommittedSeal`), or `0x` when every member is empty. In an epoch-start block (block number divisible by `vrankEpoch`), `Report` lists the CandTesting candidates of the new epoch; in other blocks it lists the candidates that failed to respond. Returned since the Permissionless hardfork (Kaia v3.0.0).
       example:
         {
           "baseFeePerGas": "0x5d21dba00",
@@ -299,7 +332,8 @@ components:
           "timestamp": "0x698be0cb",
           "timestampFoS": "0x0",
           "transactionsRoot": "0x194781ecab8a14756d60ce4d8f3d17873be4c886757e90e3f3efdf5e8162a259",
-          "voteData": "0x"
+          "voteData": "0x",
+          "vrank": "0xf8cdc001f8c9b841c7ef7a1cc1a8a645fbde72b53dc0c56a9cba70c26e036f4c22701f07a2f8cd0d5153f89e5a2403ae4906af0f49c906fc3367e083d56aa49a51eacb8207c5a12b01b841493d9ae986fd0f4e175c2df69e5f90c2038048dbdddbf7e81e70bbb67e472d505448f587c526811b50f3d8f1d65c82d79259cf0a81dbb89eaaeb918961ec2f8301b8411d320a180ba3877f08e94837a738ccec085618da276a18e97222ee361927805f419849639b2e5b828cab4c61b6b0583d47bacf4e95c3354d31a8971715b0b94f00"
         }
 
     EthHeaderObject:
@@ -1474,6 +1508,10 @@ components:
           type: string
           format: hex
           description: The base fee per gas. It has a meaningful value when EthTxTypeCompatible and Magma hardforks are activated.
+        vrank:
+          type: string
+          format: DATA
+          description: RLP-encoded VRank payload of KIP-227 (`Report` address list, `ParentRound`, `ParentCommittedSeal`), or `0x` when every member is empty. In an epoch-start block (block number divisible by `vrankEpoch`), `Report` lists the CandTesting candidates of the new epoch; in other blocks it lists the candidates that failed to respond. Returned since the Permissionless hardfork (Kaia v3.0.0).
       example:
         {
           "baseFeePerGas": "0x5d21dba00",
@@ -1497,7 +1535,8 @@ components:
           "timestampFoS": "0x0",
           "transactions": [],
           "transactionsRoot": "0x194781ecab8a14756d60ce4d8f3d17873be4c886757e90e3f3efdf5e8162a259",
-          "voteData": "0x"
+          "voteData": "0x",
+          "vrank": "0xf8cdc001f8c9b841c7ef7a1cc1a8a645fbde72b53dc0c56a9cba70c26e036f4c22701f07a2f8cd0d5153f89e5a2403ae4906af0f49c906fc3367e083d56aa49a51eacb8207c5a12b01b841493d9ae986fd0f4e175c2df69e5f90c2038048dbdddbf7e81e70bbb67e472d505448f587c526811b50f3d8f1d65c82d79259cf0a81dbb89eaaeb918961ec2f8301b8411d320a180ba3877f08e94837a738ccec085618da276a18e97222ee361927805f419849639b2e5b828cab4c61b6b0583d47bacf4e95c3354d31a8971715b0b94f00"
         }
 
     BlockWithConsensusInfo:
@@ -1591,6 +1630,10 @@ components:
           type: string
           format: hex
           description: The base fee per gas. It has a meaningful value when EthTxTypeCompatible and Magma hardforks are activated.
+        vrank:
+          type: string
+          format: DATA
+          description: RLP-encoded VRank payload of KIP-227 (`Report` address list, `ParentRound`, `ParentCommittedSeal`), or `0x` when every member is empty. In an epoch-start block (block number divisible by `vrankEpoch`), `Report` lists the CandTesting candidates of the new epoch; in other blocks it lists the candidates that failed to respond. Returned since the Permissionless hardfork (Kaia v3.0.0).
       example:
         {
           "blockScore": "0x1",
@@ -1624,7 +1667,8 @@ components:
           "timestampFoS": "0x26",
           "transactions": [],
           "transactionsRoot": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
-          "voteData": "0x"
+          "voteData": "0x",
+          "vrank": "0xf8cdc001f8c9b841c7ef7a1cc1a8a645fbde72b53dc0c56a9cba70c26e036f4c22701f07a2f8cd0d5153f89e5a2403ae4906af0f49c906fc3367e083d56aa49a51eacb8207c5a12b01b841493d9ae986fd0f4e175c2df69e5f90c2038048dbdddbf7e81e70bbb67e472d505448f587c526811b50f3d8f1d65c82d79259cf0a81dbb89eaaeb918961ec2f8301b8411d320a180ba3877f08e94837a738ccec085618da276a18e97222ee361927805f419849639b2e5b828cab4c61b6b0583d47bacf4e95c3354d31a8971715b0b94f00"
         }
         
 
@@ -1671,6 +1715,7 @@ components:
     TracingOptions:
       title: TracingOptions
       type: object
+      description: Since Kaia v3.0.0, the default structLog tracer is limited to 128 MiB of output, 1,000,000 log entries and 2 concurrent traces (other requests wait for a free slot). A trace over the limit returns `structured trace exceeds resource limit`. The `loggerTimeout` option is deprecated and ignored.
       properties:
         disableStorage:
           type: boolean
@@ -1749,6 +1794,8 @@ components:
             </table>
 
             Otherwise this field is interpreted as a piece of javascript code. You can find more about custom JS tracer [here](https://docs.chainstack.com/reference/custom-js-tracing-ethereum) and [here](https://geth.ethereum.org/docs/developers/evm-tracing/custom-tracer). Below is an example custom tracer that prints the gasUsed after each opcode `"{gasUsed: [], step: function(log) { this.gasUsed.push(log.getGas()); }, result: function() { return this.gasUsed; }, fault: function() {}}"`. Note that some nodes with `--rpc.unsafe-debug.disable` option will prohibit custom tracer.
+        tracerConfig:
+          $ref: "#/components/schemas/TracerConfig"
 
     StandardTracingOptions:
       title: StandardTracingOptions
@@ -1896,6 +1943,10 @@ components:
             type: string
             format: hex
             description: The base fee per gas. It has a meaningful value when EthTxTypeCompatible and Magma hardforks are activated.
+        vrank:
+            type: string
+            format: DATA
+            description: RLP-encoded VRank payload of KIP-227 (`Report` address list, `ParentRound`, `ParentCommittedSeal`), or `0x` when every member is empty. In an epoch-start block (block number divisible by `vrankEpoch`), `Report` lists the CandTesting candidates of the new epoch; in other blocks it lists the candidates that failed to respond. Returned since the Permissionless hardfork (Kaia v3.0.0).
       example:
         {
           "baseFeePerGas": "0x5d21dba00",
@@ -1917,7 +1968,8 @@ components:
           "timestamp": "0x698be0cb",
           "timestampFoS": "0x0",
           "transactionsRoot": "0x194781ecab8a14756d60ce4d8f3d17873be4c886757e90e3f3efdf5e8162a259",
-          "voteData": "0x"
+          "voteData": "0x",
+          "vrank": "0xf8cdc001f8c9b841c7ef7a1cc1a8a645fbde72b53dc0c56a9cba70c26e036f4c22701f07a2f8cd0d5153f89e5a2403ae4906af0f49c906fc3367e083d56aa49a51eacb8207c5a12b01b841493d9ae986fd0f4e175c2df69e5f90c2038048dbdddbf7e81e70bbb67e472d505448f587c526811b50f3d8f1d65c82d79259cf0a81dbb89eaaeb918961ec2f8301b8411d320a180ba3877f08e94837a738ccec085618da276a18e97222ee361927805f419849639b2e5b828cab4c61b6b0583d47bacf4e95c3354d31a8971715b0b94f00"
         }
 
     KaiaArrayOfLog:
@@ -2077,6 +2129,10 @@ components:
           type: string
           format: hex
           description: The base fee per gas. It has a meaningful value when EthTxTypeCompatible and Magma hardforks are activated.
+        vrank:
+          type: string
+          format: DATA
+          description: RLP-encoded VRank payload of KIP-227 (`Report` address list, `ParentRound`, `ParentCommittedSeal`), or `0x` when every member is empty. In an epoch-start block (block number divisible by `vrankEpoch`), `Report` lists the CandTesting candidates of the new epoch; in other blocks it lists the candidates that failed to respond. Returned since the Permissionless hardfork (Kaia v3.0.0).
       example:
         {
           "baseFeePerGas": "0x5d21dba00",
@@ -2100,20 +2156,21 @@ components:
           "timestampFoS": "0x0",
           "transactions": [],
           "transactionsRoot": "0x194781ecab8a14756d60ce4d8f3d17873be4c886757e90e3f3efdf5e8162a259",
-          "voteData": "0x"
+          "voteData": "0x",
+          "vrank": "0xf8cdc001f8c9b841c7ef7a1cc1a8a645fbde72b53dc0c56a9cba70c26e036f4c22701f07a2f8cd0d5153f89e5a2403ae4906af0f49c906fc3367e083d56aa49a51eacb8207c5a12b01b841493d9ae986fd0f4e175c2df69e5f90c2038048dbdddbf7e81e70bbb67e472d505448f587c526811b50f3d8f1d65c82d79259cf0a81dbb89eaaeb918961ec2f8301b8411d320a180ba3877f08e94837a738ccec085618da276a18e97222ee361927805f419849639b2e5b828cab4c61b6b0583d47bacf4e95c3354d31a8971715b0b94f00"
         }
     StateOverrideSet:
       type: object
-      description: The state override set is an optional address-to-state mapping, where each entry specifies some state to be ephemerally overridden prior to executing the call.
+      description: The state override set is an optional address-to-state mapping, where each entry specifies some state to be ephemerally overridden prior to executing the call. The object is keyed by account address, and each value is an object with the fields below, for example `{"0x46eda75e7ca73cb1c2f83c3927211655420dbc44":{"balance":"0xde0b6b3a7640000"}}`.
       properties:
         balance:
-          type: integer
-          format: int64
-          description: (optional) Fake balance to set for the account before executing the call.
+          type: string
+          format: hex
+          description: (optional) Fake balance to set for the account before executing the call, as a hexadecimal string. A JSON number is rejected.
         nonce:
-          type: integer
-          format: int64
-          description: (optional) Fake nonce to set for the account before executing the call.
+          type: string
+          format: hex
+          description: (optional) Fake nonce to set for the account before executing the call, as a hexadecimal string. A JSON number is rejected.
         code:
           type: string
           format: DATA
@@ -2123,4 +2180,4 @@ components:
           description: (optional) Fake key-value mapping to override all slots in the account storage before executing the call.
         stateDiff:
           type: object
-          description: (optional) Fake key-value mapping to override individual slots in the account storage before executing the call.
+          description: (optional) Fake key-value mapping to override individual slots in the account storage before executing the call. Cannot be used together with `state` for the same account.

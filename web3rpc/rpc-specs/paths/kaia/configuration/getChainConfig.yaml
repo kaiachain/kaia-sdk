@@ -12,14 +12,12 @@ servers:
 paths:
   /kaia/configuration/getChainConfig:
     post:
-      operationId: ..getChainConfig
+      operationId: .getChainConfig
       summary: "[Configuration] kaia_getChainConfig"
       description: |
         Returns the chain configuration at the given block number.
 
         See kaia_getParams for the list of parameters.
-
-        NOTE: The block number can be larger than the latest block number, in which case the API returns the tentative value based on the current chain state. The future kaia parameters are subject to change via additional governance votes or GovParam contract state changes.
 
         NOTE: If the requested block has Kore hardfork enabled, the value of `governance.reward.useGiniCoeff` will be `false` because all council members have an equal chance of being elected as a block proposer and thus Gini coefficient is not relevant.
 
@@ -29,6 +27,8 @@ paths:
 
         NOTE: If the requested block has Osaka hardfork enabled, the value of governance.reward.ratio may have the format of "g/x/y/z". If only the first 3 values were specified (e.g., "g/x/y") the last ratio would be treated as 0.
        
+        **NOTE:** *Since Kaia v3.0.0, a block number above the latest block returns an `unknown block` error, and block numbers above the int64 range are rejected.*
+
         **JSONRPC:** `kaia_getChainConfig`
       tags:
         - kaia
@@ -186,6 +186,9 @@ components:
               type: integer
             osakaCompatibleBlock:
               type: integer
+            permissionlessCompatibleBlock:
+              type: integer
+              description: The Permissionless hardfork activation block. Returned since Kaia v3.0.0.
             kip160CompatibleBlock:
               type: integer
             kip160ContractAddress:
@@ -205,6 +208,9 @@ components:
               type: integer
             unitPrice:
               type: number
+            vrankEpoch:
+              type: integer
+              description: The number of blocks per VRank epoch. Defaults to 86400. Returned since Kaia v3.0.0.
           example: {
             "chainId": 1001,
             "istanbulCompatibleBlock": 75373312,
@@ -217,6 +223,7 @@ components:
             "kaiaCompatibleBlock": 156660000,
             "pragueCompatibleBlock": 187930000,
             "osakaCompatibleBlock": 209134000,
+            "permissionlessCompatibleBlock": 233366400,
             "kip103CompatibleBlock": 119145600,
             "kip103ContractAddress": "0xd5ad6d61dd87edabe2332607c328f5cc96aecb95",
             "kip160CompatibleBlock": 156660000,
@@ -231,7 +238,7 @@ components:
             "istanbul": {
               "epoch": 604800,
               "policy": 2,
-              "sub": 22
+              "sub": 50
             },
             "blobSchedule": {
               "osaka": {
@@ -240,21 +247,23 @@ components:
                 "baseFeeUpdateFraction": 5007716
               }
             },
-            "unitPrice": 25000000000,
-            "deriveShaImpl": 2,
+            "unitPrice": 250000000000,
+            "deriveShaImpl": 0,
             "governance": {
               "governingNode": "0x99fb17d324fa0e07f23b49d09028ac0919414db6",
               "governanceMode": "single",
-              "govParamContract": "0x0000000000000000000000000000000000000000",
+              "govParamContract": "0x84214cec245d752a9f2faf355b59ddf7f58a6edb",
               "reward": {
                 "mintingAmount": 9600000000000000000,
-                "ratio": "34/54/12",
-                "kip82ratio": "20/80",
-                "useGiniCoeff": true,
+                "ratio": "40/25/25/10",
+                "kip82ratio": "0/100",
+                "useGiniCoeff": false,
                 "deferredTxFee": true,
-                "stakingUpdateInterval": 86400,
-                "proposerUpdateInterval": 3600,
-                "minimumStake": 5000000
+                "stakingUpdateInterval": 1,
+                "proposerUpdateInterval": 1,
+                "minimumStake": 5000000,
+                "stakingRewardThreshold": 0,
+                "useFlexReward": true
               },
               "kip71": {
                 "lowerboundbasefee": 25000000000,
@@ -263,5 +272,6 @@ components:
                 "maxblockgasusedforbasefee": 60000000,
                 "basefeedenominator": 20
               }
-            }
+            },
+            "vrankEpoch": 86400
           }

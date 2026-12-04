@@ -88,7 +88,7 @@ export const kairosNetworkSpec = {
     name: "KAIA",
     symbol: "KAIA",
     decimals: 18,
-  },,
+  },
   rpcUrls: ["https://public-en-kairos.node.kaia.io"],
   blockExplorerUrls: ["https://kairos.kaiascan.io/"],
 }

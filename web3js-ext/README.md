@@ -1,5 +1,7 @@
 # Web3.js Extension for kaia
 
+> **Discontinued.** `@kaiachain/web3js-ext` receives no further updates, because [web3.js was sunset](https://blog.chainsafe.io/web3-js-sunset/) by its maintainers. Use [`@kaiachain/ethers-ext`](../ethers-ext) (v6) or [`@kaiachain/viem-ext`](../viem-ext) instead.
+
 Web3.js Extension for kaia offers:
 
 - Drop-in replacement to `new Web3(...)` that supports both Ethereum and kaia transaction types involving AccountKey and TxTypes. See [Modifications to the Web3 object](#modifications-to-the-web3-object) section for details

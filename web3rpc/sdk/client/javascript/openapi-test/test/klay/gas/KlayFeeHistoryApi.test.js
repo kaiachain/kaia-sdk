@@ -16,6 +16,6 @@ describe('Klay feeHistory API', () => {
         const blockCount = '0x10'
         const lastBlock = 'latest'
         const rewardPercentiles = [0.1, 0.2, 0.3]
-        sdk.klay.feeHistory(blockCount, lastBlock, rewardPercentiles, {}, callbackOne);
+        sdk.klay.feeHistory(blockCount, lastBlock, { rewardPercentiles }, callbackOne);
     });
 });

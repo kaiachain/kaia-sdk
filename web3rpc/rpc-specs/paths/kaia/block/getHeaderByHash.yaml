@@ -87,7 +87,7 @@ components:
               title: HashOfBlock
               format: 32-byte DATA
               description: Hash of a block.
-          example:  ["0x1b4"]
+          example:  ["0x1bb0ac2af3f485a81319da9fc3e4f051ec369cdb208c073bb75677d67b585039"]
 
     KaiaGetHeaderByHashResp:
       type: object

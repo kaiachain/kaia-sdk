@@ -17,7 +17,7 @@ class NetApi(Net):
     
     
     _network_id: Method[Callable[..., Any]] = Method(
-        namespace + "_networkId".replace("Id", "ID"), mungers=[default_root_munger]
+        namespace + "_" + "networkID".lstrip("$."), mungers=[default_root_munger]
     )
 
     def network_id(self, *args) -> Any:
@@ -25,7 +25,7 @@ class NetApi(Net):
     
     
     _peer_count: Method[Callable[..., Any]] = Method(
-        namespace + "_peerCount".replace("Id", "ID"), mungers=[default_root_munger]
+        namespace + "_" + "peerCount".lstrip("$."), mungers=[default_root_munger]
     )
 
     def peer_count(self, *args) -> Any:
@@ -33,7 +33,7 @@ class NetApi(Net):
     
     
     _peer_count_by_type: Method[Callable[..., Any]] = Method(
-        namespace + "_peerCountByType".replace("Id", "ID"), mungers=[default_root_munger]
+        namespace + "_" + "peerCountByType".lstrip("$."), mungers=[default_root_munger]
     )
 
     def peer_count_by_type(self, *args) -> Any:
@@ -46,7 +46,7 @@ class AsyncNetApi(AsyncNet):
     
     
     _network_id: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_networkId", mungers=[default_root_munger]
+        namespace + "_" + "networkID".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def network_id(self, *args) -> Any:
@@ -54,7 +54,7 @@ class AsyncNetApi(AsyncNet):
     
     
     _peer_count: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_peerCount", mungers=[default_root_munger]
+        namespace + "_" + "peerCount".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def peer_count(self, *args) -> Any:
@@ -62,7 +62,7 @@ class AsyncNetApi(AsyncNet):
     
     
     _peer_count_by_type: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_peerCountByType", mungers=[default_root_munger]
+        namespace + "_" + "peerCountByType".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def peer_count_by_type(self, *args) -> Any:

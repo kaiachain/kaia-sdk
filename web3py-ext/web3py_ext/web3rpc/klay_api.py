@@ -18,7 +18,7 @@ class KlayApi(Module):
     
     
     _account_created: Method[Callable[..., Any]] = Method(
-        namespace + "_accountCreated", mungers=[default_root_munger]
+        namespace + "_" + "accountCreated".lstrip("$."), mungers=[default_root_munger]
     )
 
     def account_created(self, *args) -> Any:
@@ -26,7 +26,7 @@ class KlayApi(Module):
     
     
     _accounts: Method[Callable[..., Any]] = Method(
-        namespace + "_accounts", mungers=[default_root_munger]
+        namespace + "_" + "accounts".lstrip("$."), mungers=[default_root_munger]
     )
 
     def accounts(self, *args) -> Any:
@@ -34,7 +34,7 @@ class KlayApi(Module):
     
     
     _block_number: Method[Callable[..., Any]] = Method(
-        namespace + "_blockNumber", mungers=[default_root_munger]
+        namespace + "_" + "blockNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def block_number(self, *args) -> Any:
@@ -42,7 +42,7 @@ class KlayApi(Module):
     
     
     _call: Method[Callable[..., Any]] = Method(
-        namespace + "_call", mungers=[default_root_munger]
+        namespace + "_" + "call".lstrip("$."), mungers=[default_root_munger]
     )
 
     def call(self, *args) -> Any:
@@ -50,7 +50,7 @@ class KlayApi(Module):
     
     
     _chain_id: Method[Callable[..., Any]] = Method(
-        namespace + "_chainId", mungers=[default_root_munger]
+        namespace + "_" + "chainID".lstrip("$."), mungers=[default_root_munger]
     )
 
     def chain_id(self, *args) -> Any:
@@ -58,7 +58,7 @@ class KlayApi(Module):
     
     
     _client_version: Method[Callable[..., Any]] = Method(
-        namespace + "_clientVersion", mungers=[default_root_munger]
+        namespace + "_" + "clientVersion".lstrip("$."), mungers=[default_root_munger]
     )
 
     def client_version(self, *args) -> Any:
@@ -66,7 +66,7 @@ class KlayApi(Module):
     
     
     _create_access_list: Method[Callable[..., Any]] = Method(
-        namespace + "_createAccessList", mungers=[default_root_munger]
+        namespace + "_" + "createAccessList".lstrip("$."), mungers=[default_root_munger]
     )
 
     def create_access_list(self, *args) -> Any:
@@ -74,7 +74,7 @@ class KlayApi(Module):
     
     
     _decode_account_key: Method[Callable[..., Any]] = Method(
-        namespace + "_decodeAccountKey", mungers=[default_root_munger]
+        namespace + "_" + "decodeAccountKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     def decode_account_key(self, *args) -> Any:
@@ -82,7 +82,7 @@ class KlayApi(Module):
     
     
     _encode_account_key: Method[Callable[..., Any]] = Method(
-        namespace + "_encodeAccountKey", mungers=[default_root_munger]
+        namespace + "_" + "encodeAccountKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     def encode_account_key(self, *args) -> Any:
@@ -90,7 +90,7 @@ class KlayApi(Module):
     
     
     _estimate_computation_cost: Method[Callable[..., Any]] = Method(
-        namespace + "_estimateComputationCost", mungers=[default_root_munger]
+        namespace + "_" + "estimateComputationCost".lstrip("$."), mungers=[default_root_munger]
     )
 
     def estimate_computation_cost(self, *args) -> Any:
@@ -98,7 +98,7 @@ class KlayApi(Module):
     
     
     _estimate_gas: Method[Callable[..., Any]] = Method(
-        namespace + "_estimateGas", mungers=[default_root_munger]
+        namespace + "_" + "estimateGas".lstrip("$."), mungers=[default_root_munger]
     )
 
     def estimate_gas(self, *args) -> Any:
@@ -106,7 +106,7 @@ class KlayApi(Module):
     
     
     _fee_history: Method[Callable[..., Any]] = Method(
-        namespace + "_feeHistory", mungers=[default_root_munger]
+        namespace + "_" + "feeHistory".lstrip("$."), mungers=[default_root_munger]
     )
 
     def fee_history(self, *args) -> Any:
@@ -114,7 +114,7 @@ class KlayApi(Module):
     
     
     _fork_status: Method[Callable[..., Any]] = Method(
-        namespace + "_forkStatus", mungers=[default_root_munger]
+        namespace + "_" + "forkStatus".lstrip("$."), mungers=[default_root_munger]
     )
 
     def fork_status(self, *args) -> Any:
@@ -122,7 +122,7 @@ class KlayApi(Module):
     
     
     _gas_price: Method[Callable[..., Any]] = Method(
-        namespace + "_gasPrice", mungers=[default_root_munger]
+        namespace + "_" + "gasPrice".lstrip("$."), mungers=[default_root_munger]
     )
 
     def gas_price(self, *args) -> Any:
@@ -130,7 +130,7 @@ class KlayApi(Module):
     
     
     _get_account: Method[Callable[..., Any]] = Method(
-        namespace + "_getAccount", mungers=[default_root_munger]
+        namespace + "_" + "getAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_account(self, *args) -> Any:
@@ -138,7 +138,7 @@ class KlayApi(Module):
     
     
     _get_account_key: Method[Callable[..., Any]] = Method(
-        namespace + "_getAccountKey", mungers=[default_root_munger]
+        namespace + "_" + "getAccountKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_account_key(self, *args) -> Any:
@@ -146,7 +146,7 @@ class KlayApi(Module):
     
     
     _get_active_address_from_registry: Method[Callable[..., Any]] = Method(
-        namespace + "_getActiveAddressFromRegistry", mungers=[default_root_munger]
+        namespace + "_" + "getActiveAddressFromRegistry".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_active_address_from_registry(self, *args) -> Any:
@@ -154,7 +154,7 @@ class KlayApi(Module):
     
     
     _get_all_records_from_registry: Method[Callable[..., Any]] = Method(
-        namespace + "_getAllRecordsFromRegistry", mungers=[default_root_munger]
+        namespace + "_" + "getAllRecordsFromRegistry".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_all_records_from_registry(self, *args) -> Any:
@@ -162,7 +162,7 @@ class KlayApi(Module):
     
     
     _get_balance: Method[Callable[..., Any]] = Method(
-        namespace + "_getBalance", mungers=[default_root_munger]
+        namespace + "_" + "getBalance".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_balance(self, *args) -> Any:
@@ -170,7 +170,7 @@ class KlayApi(Module):
     
     
     _get_block_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockByHash", mungers=[default_root_munger]
+        namespace + "_" + "getBlockByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_by_hash(self, *args) -> Any:
@@ -178,7 +178,7 @@ class KlayApi(Module):
     
     
     _get_block_by_number: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getBlockByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_by_number(self, *args) -> Any:
@@ -186,7 +186,7 @@ class KlayApi(Module):
     
     
     _get_block_receipts: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockReceipts", mungers=[default_root_munger]
+        namespace + "_" + "getBlockReceipts".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_receipts(self, *args) -> Any:
@@ -194,7 +194,7 @@ class KlayApi(Module):
     
     
     _get_block_transaction_count_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockTransactionCountByHash", mungers=[default_root_munger]
+        namespace + "_" + "getBlockTransactionCountByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_transaction_count_by_hash(self, *args) -> Any:
@@ -202,7 +202,7 @@ class KlayApi(Module):
     
     
     _get_block_transaction_count_by_number: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockTransactionCountByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getBlockTransactionCountByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_transaction_count_by_number(self, *args) -> Any:
@@ -210,7 +210,7 @@ class KlayApi(Module):
     
     
     _get_block_with_consensus_info_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockWithConsensusInfoByHash", mungers=[default_root_munger]
+        namespace + "_" + "getBlockWithConsensusInfoByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_with_consensus_info_by_hash(self, *args) -> Any:
@@ -218,7 +218,7 @@ class KlayApi(Module):
     
     
     _get_block_with_consensus_info_by_number: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockWithConsensusInfoByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getBlockWithConsensusInfoByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_with_consensus_info_by_number(self, *args) -> Any:
@@ -226,7 +226,7 @@ class KlayApi(Module):
     
     
     _get_block_with_consensus_info_by_number_range: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlockWithConsensusInfoByNumberRange", mungers=[default_root_munger]
+        namespace + "_" + "getBlockWithConsensusInfoByNumberRange".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_block_with_consensus_info_by_number_range(self, *args) -> Any:
@@ -234,7 +234,7 @@ class KlayApi(Module):
     
     
     _get_bls_infos: Method[Callable[..., Any]] = Method(
-        namespace + "_getBlsInfos", mungers=[default_root_munger]
+        namespace + "_" + "getBlsInfos".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_bls_infos(self, *args) -> Any:
@@ -242,7 +242,7 @@ class KlayApi(Module):
     
     
     _get_chain_config: Method[Callable[..., Any]] = Method(
-        namespace + "_getChainConfig", mungers=[default_root_munger]
+        namespace + "_" + "$getChainConfig".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_chain_config(self, *args) -> Any:
@@ -250,7 +250,7 @@ class KlayApi(Module):
     
     
     _get_code: Method[Callable[..., Any]] = Method(
-        namespace + "_getCode", mungers=[default_root_munger]
+        namespace + "_" + "getCode".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_code(self, *args) -> Any:
@@ -258,7 +258,7 @@ class KlayApi(Module):
     
     
     _get_committee: Method[Callable[..., Any]] = Method(
-        namespace + "_getCommittee", mungers=[default_root_munger]
+        namespace + "_" + "getCommittee".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_committee(self, *args) -> Any:
@@ -266,7 +266,7 @@ class KlayApi(Module):
     
     
     _get_committee_size: Method[Callable[..., Any]] = Method(
-        namespace + "_getCommitteeSize", mungers=[default_root_munger]
+        namespace + "_" + "getCommitteeSize".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_committee_size(self, *args) -> Any:
@@ -274,7 +274,7 @@ class KlayApi(Module):
     
     
     _get_council: Method[Callable[..., Any]] = Method(
-        namespace + "_getCouncil", mungers=[default_root_munger]
+        namespace + "_" + "getCouncil".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_council(self, *args) -> Any:
@@ -282,7 +282,7 @@ class KlayApi(Module):
     
     
     _get_council_size: Method[Callable[..., Any]] = Method(
-        namespace + "_getCouncilSize", mungers=[default_root_munger]
+        namespace + "_" + "getCouncilSize".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_council_size(self, *args) -> Any:
@@ -290,7 +290,7 @@ class KlayApi(Module):
     
     
     _get_decoded_anchoring_transaction_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getDecodedAnchoringTransactionByHash", mungers=[default_root_munger]
+        namespace + "_" + "getDecodedAnchoringTransactionByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_decoded_anchoring_transaction_by_hash(self, *args) -> Any:
@@ -298,7 +298,7 @@ class KlayApi(Module):
     
     
     _get_filter_changes: Method[Callable[..., Any]] = Method(
-        namespace + "_getFilterChanges", mungers=[default_root_munger]
+        namespace + "_" + "getFilterChanges".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_filter_changes(self, *args) -> Any:
@@ -306,7 +306,7 @@ class KlayApi(Module):
     
     
     _get_filter_logs: Method[Callable[..., Any]] = Method(
-        namespace + "_getFilterLogs", mungers=[default_root_munger]
+        namespace + "_" + "getFilterLogs".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_filter_logs(self, *args) -> Any:
@@ -314,7 +314,7 @@ class KlayApi(Module):
     
     
     _get_header_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getHeaderByHash", mungers=[default_root_munger]
+        namespace + "_" + "getHeaderByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_header_by_hash(self, *args) -> Any:
@@ -322,7 +322,7 @@ class KlayApi(Module):
     
     
     _get_header_by_number: Method[Callable[..., Any]] = Method(
-        namespace + "_getHeaderByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getHeaderByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_header_by_number(self, *args) -> Any:
@@ -330,15 +330,23 @@ class KlayApi(Module):
     
     
     _get_logs: Method[Callable[..., Any]] = Method(
-        namespace + "_getLogs", mungers=[default_root_munger]
+        namespace + "_" + "getLogs".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_logs(self, *args) -> Any:
         return self._get_logs(*args)
     
     
+    _get_nodes_by_state: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "getNodesByState".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def get_nodes_by_state(self, *args) -> Any:
+        return self._get_nodes_by_state(*args)
+    
+    
     _get_params: Method[Callable[..., Any]] = Method(
-        namespace + "_getParams", mungers=[default_root_munger]
+        namespace + "_" + "$getParams".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_params(self, *args) -> Any:
@@ -346,7 +354,7 @@ class KlayApi(Module):
     
     
     _get_proof: Method[Callable[..., Any]] = Method(
-        namespace + "_getProof", mungers=[default_root_munger]
+        namespace + "_" + "getProof".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_proof(self, *args) -> Any:
@@ -354,7 +362,7 @@ class KlayApi(Module):
     
     
     _get_raw_transaction_by_block_hash_and_index: Method[Callable[..., Any]] = Method(
-        namespace + "_getRawTransactionByBlockHashAndIndex", mungers=[default_root_munger]
+        namespace + "_" + "getRawTransactionByBlockHashAndIndex".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_raw_transaction_by_block_hash_and_index(self, *args) -> Any:
@@ -362,7 +370,7 @@ class KlayApi(Module):
     
     
     _get_raw_transaction_by_block_number_and_index: Method[Callable[..., Any]] = Method(
-        namespace + "_getRawTransactionByBlockNumberAndIndex", mungers=[default_root_munger]
+        namespace + "_" + "getRawTransactionByBlockNumberAndIndex".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_raw_transaction_by_block_number_and_index(self, *args) -> Any:
@@ -370,7 +378,7 @@ class KlayApi(Module):
     
     
     _get_raw_transaction_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getRawTransactionByHash", mungers=[default_root_munger]
+        namespace + "_" + "getRawTransactionByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_raw_transaction_by_hash(self, *args) -> Any:
@@ -378,7 +386,7 @@ class KlayApi(Module):
     
     
     _get_rewards: Method[Callable[..., Any]] = Method(
-        namespace + "_getRewards", mungers=[default_root_munger]
+        namespace + "_" + "getRewards".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_rewards(self, *args) -> Any:
@@ -386,7 +394,7 @@ class KlayApi(Module):
     
     
     _get_staking_info: Method[Callable[..., Any]] = Method(
-        namespace + "_getStakingInfo", mungers=[default_root_munger]
+        namespace + "_" + "getStakingInfo".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_staking_info(self, *args) -> Any:
@@ -394,7 +402,7 @@ class KlayApi(Module):
     
     
     _get_storage_at: Method[Callable[..., Any]] = Method(
-        namespace + "_getStorageAt", mungers=[default_root_munger]
+        namespace + "_" + "getStorageAt".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_storage_at(self, *args) -> Any:
@@ -402,7 +410,7 @@ class KlayApi(Module):
     
     
     _get_total_supply: Method[Callable[..., Any]] = Method(
-        namespace + "_getTotalSupply", mungers=[default_root_munger]
+        namespace + "_" + "getTotalSupply".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_total_supply(self, *args) -> Any:
@@ -410,7 +418,7 @@ class KlayApi(Module):
     
     
     _get_transaction_by_block_hash_and_index: Method[Callable[..., Any]] = Method(
-        namespace + "_getTransactionByBlockHashAndIndex", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionByBlockHashAndIndex".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_transaction_by_block_hash_and_index(self, *args) -> Any:
@@ -418,7 +426,7 @@ class KlayApi(Module):
     
     
     _get_transaction_by_block_number_and_index: Method[Callable[..., Any]] = Method(
-        namespace + "_getTransactionByBlockNumberAndIndex", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionByBlockNumberAndIndex".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_transaction_by_block_number_and_index(self, *args) -> Any:
@@ -426,7 +434,7 @@ class KlayApi(Module):
     
     
     _get_transaction_by_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getTransactionByHash", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_transaction_by_hash(self, *args) -> Any:
@@ -434,7 +442,7 @@ class KlayApi(Module):
     
     
     _get_transaction_by_sender_tx_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getTransactionBySenderTxHash", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionBySenderTxHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_transaction_by_sender_tx_hash(self, *args) -> Any:
@@ -442,7 +450,7 @@ class KlayApi(Module):
     
     
     _get_transaction_count: Method[Callable[..., Any]] = Method(
-        namespace + "_getTransactionCount", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionCount".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_transaction_count(self, *args) -> Any:
@@ -450,7 +458,7 @@ class KlayApi(Module):
     
     
     _get_transaction_receipt: Method[Callable[..., Any]] = Method(
-        namespace + "_getTransactionReceipt", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionReceipt".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_transaction_receipt(self, *args) -> Any:
@@ -458,15 +466,23 @@ class KlayApi(Module):
     
     
     _get_transaction_receipt_by_sender_tx_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_getTransactionReceiptBySenderTxHash", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionReceiptBySenderTxHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_transaction_receipt_by_sender_tx_hash(self, *args) -> Any:
         return self._get_transaction_receipt_by_sender_tx_hash(*args)
     
     
+    _is_console_log_enabled: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "isConsoleLogEnabled".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def is_console_log_enabled(self, *args) -> Any:
+        return self._is_console_log_enabled(*args)
+    
+    
     _is_contract_account: Method[Callable[..., Any]] = Method(
-        namespace + "_isContractAccount", mungers=[default_root_munger]
+        namespace + "_" + "isContractAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     def is_contract_account(self, *args) -> Any:
@@ -474,7 +490,7 @@ class KlayApi(Module):
     
     
     _is_parallel_db_write: Method[Callable[..., Any]] = Method(
-        namespace + "_isParallelDbWrite", mungers=[default_root_munger]
+        namespace + "_" + "isParallelDBWrite".lstrip("$."), mungers=[default_root_munger]
     )
 
     def is_parallel_db_write(self, *args) -> Any:
@@ -482,7 +498,7 @@ class KlayApi(Module):
     
     
     _is_sender_tx_hash_indexing_enabled: Method[Callable[..., Any]] = Method(
-        namespace + "_isSenderTxHashIndexingEnabled", mungers=[default_root_munger]
+        namespace + "_" + "isSenderTxHashIndexingEnabled".lstrip("$."), mungers=[default_root_munger]
     )
 
     def is_sender_tx_hash_indexing_enabled(self, *args) -> Any:
@@ -490,7 +506,7 @@ class KlayApi(Module):
     
     
     _lower_bound_gas_price: Method[Callable[..., Any]] = Method(
-        namespace + "_lowerBoundGasPrice", mungers=[default_root_munger]
+        namespace + "_" + "lowerBoundGasPrice".lstrip("$."), mungers=[default_root_munger]
     )
 
     def lower_bound_gas_price(self, *args) -> Any:
@@ -498,7 +514,7 @@ class KlayApi(Module):
     
     
     _max_priority_fee_per_gas: Method[Callable[..., Any]] = Method(
-        namespace + "_maxPriorityFeePerGas", mungers=[default_root_munger]
+        namespace + "_" + "maxPriorityFeePerGas".lstrip("$."), mungers=[default_root_munger]
     )
 
     def max_priority_fee_per_gas(self, *args) -> Any:
@@ -506,7 +522,7 @@ class KlayApi(Module):
     
     
     _new_block_filter: Method[Callable[..., Any]] = Method(
-        namespace + "_newBlockFilter", mungers=[default_root_munger]
+        namespace + "_" + "newBlockFilter".lstrip("$."), mungers=[default_root_munger]
     )
 
     def new_block_filter(self, *args) -> Any:
@@ -514,7 +530,7 @@ class KlayApi(Module):
     
     
     _new_filter: Method[Callable[..., Any]] = Method(
-        namespace + "_newFilter", mungers=[default_root_munger]
+        namespace + "_" + "newFilter".lstrip("$."), mungers=[default_root_munger]
     )
 
     def new_filter(self, *args) -> Any:
@@ -522,7 +538,7 @@ class KlayApi(Module):
     
     
     _new_pending_transaction_filter: Method[Callable[..., Any]] = Method(
-        namespace + "_newPendingTransactionFilter", mungers=[default_root_munger]
+        namespace + "_" + "newPendingTransactionFilter".lstrip("$."), mungers=[default_root_munger]
     )
 
     def new_pending_transaction_filter(self, *args) -> Any:
@@ -530,7 +546,7 @@ class KlayApi(Module):
     
     
     _node_address: Method[Callable[..., Any]] = Method(
-        namespace + "_nodeAddress", mungers=[default_root_munger]
+        namespace + "_" + "nodeAddress".lstrip("$."), mungers=[default_root_munger]
     )
 
     def node_address(self, *args) -> Any:
@@ -538,7 +554,7 @@ class KlayApi(Module):
     
     
     _pending_transactions: Method[Callable[..., Any]] = Method(
-        namespace + "_pendingTransactions", mungers=[default_root_munger]
+        namespace + "_" + "pendingTransactions".lstrip("$."), mungers=[default_root_munger]
     )
 
     def pending_transactions(self, *args) -> Any:
@@ -546,7 +562,7 @@ class KlayApi(Module):
     
     
     _protocol_version: Method[Callable[..., Any]] = Method(
-        namespace + "_protocolVersion", mungers=[default_root_munger]
+        namespace + "_" + "protocolVersion".lstrip("$."), mungers=[default_root_munger]
     )
 
     def protocol_version(self, *args) -> Any:
@@ -554,7 +570,7 @@ class KlayApi(Module):
     
     
     _recover_from_message: Method[Callable[..., Any]] = Method(
-        namespace + "_recoverFromMessage", mungers=[default_root_munger]
+        namespace + "_" + "recoverFromMessage".lstrip("$."), mungers=[default_root_munger]
     )
 
     def recover_from_message(self, *args) -> Any:
@@ -562,7 +578,7 @@ class KlayApi(Module):
     
     
     _recover_from_transaction: Method[Callable[..., Any]] = Method(
-        namespace + "_recoverFromTransaction", mungers=[default_root_munger]
+        namespace + "_" + "recoverFromTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     def recover_from_transaction(self, *args) -> Any:
@@ -570,7 +586,7 @@ class KlayApi(Module):
     
     
     _resend: Method[Callable[..., Any]] = Method(
-        namespace + "_resend", mungers=[default_root_munger]
+        namespace + "_" + "resend".lstrip("$."), mungers=[default_root_munger]
     )
 
     def resend(self, *args) -> Any:
@@ -578,7 +594,7 @@ class KlayApi(Module):
     
     
     _rewardbase: Method[Callable[..., Any]] = Method(
-        namespace + "_rewardbase", mungers=[default_root_munger]
+        namespace + "_" + "rewardbase".lstrip("$."), mungers=[default_root_munger]
     )
 
     def rewardbase(self, *args) -> Any:
@@ -586,15 +602,23 @@ class KlayApi(Module):
     
     
     _send_raw_transaction: Method[Callable[..., Any]] = Method(
-        namespace + "_sendRawTransaction", mungers=[default_root_munger]
+        namespace + "_" + "sendRawTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     def send_raw_transaction(self, *args) -> Any:
         return self._send_raw_transaction(*args)
     
     
+    _send_raw_transactions: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "sendRawTransactions".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def send_raw_transactions(self, *args) -> Any:
+        return self._send_raw_transactions(*args)
+    
+    
     _send_transaction: Method[Callable[..., Any]] = Method(
-        namespace + "_sendTransaction", mungers=[default_root_munger]
+        namespace + "_" + "sendTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     def send_transaction(self, *args) -> Any:
@@ -602,7 +626,7 @@ class KlayApi(Module):
     
     
     _send_transaction_as_fee_payer: Method[Callable[..., Any]] = Method(
-        namespace + "_sendTransactionAsFeePayer", mungers=[default_root_munger]
+        namespace + "_" + "sendTransactionAsFeePayer".lstrip("$."), mungers=[default_root_munger]
     )
 
     def send_transaction_as_fee_payer(self, *args) -> Any:
@@ -610,7 +634,7 @@ class KlayApi(Module):
     
     
     _sha3: Method[Callable[..., Any]] = Method(
-        namespace + "_sha3", mungers=[default_root_munger]
+        namespace + "_" + "sha3".lstrip("$."), mungers=[default_root_munger]
     )
 
     def sha3(self, *args) -> Any:
@@ -618,7 +642,7 @@ class KlayApi(Module):
     
     
     _sign: Method[Callable[..., Any]] = Method(
-        namespace + "_sign", mungers=[default_root_munger]
+        namespace + "_" + "sign".lstrip("$."), mungers=[default_root_munger]
     )
 
     def sign(self, *args) -> Any:
@@ -626,7 +650,7 @@ class KlayApi(Module):
     
     
     _sign_transaction: Method[Callable[..., Any]] = Method(
-        namespace + "_signTransaction", mungers=[default_root_munger]
+        namespace + "_" + "signTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     def sign_transaction(self, *args) -> Any:
@@ -634,7 +658,7 @@ class KlayApi(Module):
     
     
     _sign_transaction_as_fee_payer: Method[Callable[..., Any]] = Method(
-        namespace + "_signTransactionAsFeePayer", mungers=[default_root_munger]
+        namespace + "_" + "signTransactionAsFeePayer".lstrip("$."), mungers=[default_root_munger]
     )
 
     def sign_transaction_as_fee_payer(self, *args) -> Any:
@@ -642,7 +666,7 @@ class KlayApi(Module):
     
     
     _subscribe: Method[Callable[..., Any]] = Method(
-        namespace + "_subscribe", mungers=[default_root_munger]
+        namespace + "_" + "subscribe".lstrip("$."), mungers=[default_root_munger]
     )
 
     def subscribe(self, *args) -> Any:
@@ -650,7 +674,7 @@ class KlayApi(Module):
     
     
     _syncing: Method[Callable[..., Any]] = Method(
-        namespace + "_syncing", mungers=[default_root_munger]
+        namespace + "_" + "syncing".lstrip("$."), mungers=[default_root_munger]
     )
 
     def syncing(self, *args) -> Any:
@@ -658,7 +682,7 @@ class KlayApi(Module):
     
     
     _uninstall_filter: Method[Callable[..., Any]] = Method(
-        namespace + "_uninstallFilter", mungers=[default_root_munger]
+        namespace + "_" + "uninstallFilter".lstrip("$."), mungers=[default_root_munger]
     )
 
     def uninstall_filter(self, *args) -> Any:
@@ -666,7 +690,7 @@ class KlayApi(Module):
     
     
     _unsubscribe: Method[Callable[..., Any]] = Method(
-        namespace + "_unsubscribe", mungers=[default_root_munger]
+        namespace + "_" + "unsubscribe".lstrip("$."), mungers=[default_root_munger]
     )
 
     def unsubscribe(self, *args) -> Any:
@@ -674,7 +698,7 @@ class KlayApi(Module):
     
     
     _upper_bound_gas_price: Method[Callable[..., Any]] = Method(
-        namespace + "_upperBoundGasPrice", mungers=[default_root_munger]
+        namespace + "_" + "upperBoundGasPrice".lstrip("$."), mungers=[default_root_munger]
     )
 
     def upper_bound_gas_price(self, *args) -> Any:
@@ -687,7 +711,7 @@ class AsyncKlayApi(Module):
     
     
     _account_created: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_accountCreated", mungers=[default_root_munger]
+        namespace + "_" + "accountCreated".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def account_created(self, *args) -> Any:
@@ -695,7 +719,7 @@ class AsyncKlayApi(Module):
     
     
     _accounts: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_accounts", mungers=[default_root_munger]
+        namespace + "_" + "accounts".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def accounts(self, *args) -> Any:
@@ -703,7 +727,7 @@ class AsyncKlayApi(Module):
     
     
     _block_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_blockNumber", mungers=[default_root_munger]
+        namespace + "_" + "blockNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def block_number(self, *args) -> Any:
@@ -711,7 +735,7 @@ class AsyncKlayApi(Module):
     
     
     _call: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_call", mungers=[default_root_munger]
+        namespace + "_" + "call".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def call(self, *args) -> Any:
@@ -719,7 +743,7 @@ class AsyncKlayApi(Module):
     
     
     _chain_id: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_chainId", mungers=[default_root_munger]
+        namespace + "_" + "chainID".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def chain_id(self, *args) -> Any:
@@ -727,7 +751,7 @@ class AsyncKlayApi(Module):
     
     
     _client_version: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_clientVersion", mungers=[default_root_munger]
+        namespace + "_" + "clientVersion".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def client_version(self, *args) -> Any:
@@ -735,7 +759,7 @@ class AsyncKlayApi(Module):
     
     
     _create_access_list: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_createAccessList", mungers=[default_root_munger]
+        namespace + "_" + "createAccessList".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def create_access_list(self, *args) -> Any:
@@ -743,7 +767,7 @@ class AsyncKlayApi(Module):
     
     
     _decode_account_key: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_decodeAccountKey", mungers=[default_root_munger]
+        namespace + "_" + "decodeAccountKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def decode_account_key(self, *args) -> Any:
@@ -751,7 +775,7 @@ class AsyncKlayApi(Module):
     
     
     _encode_account_key: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_encodeAccountKey", mungers=[default_root_munger]
+        namespace + "_" + "encodeAccountKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def encode_account_key(self, *args) -> Any:
@@ -759,7 +783,7 @@ class AsyncKlayApi(Module):
     
     
     _estimate_computation_cost: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_estimateComputationCost", mungers=[default_root_munger]
+        namespace + "_" + "estimateComputationCost".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def estimate_computation_cost(self, *args) -> Any:
@@ -767,7 +791,7 @@ class AsyncKlayApi(Module):
     
     
     _estimate_gas: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_estimateGas", mungers=[default_root_munger]
+        namespace + "_" + "estimateGas".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def estimate_gas(self, *args) -> Any:
@@ -775,7 +799,7 @@ class AsyncKlayApi(Module):
     
     
     _fee_history: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_feeHistory", mungers=[default_root_munger]
+        namespace + "_" + "feeHistory".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def fee_history(self, *args) -> Any:
@@ -783,7 +807,7 @@ class AsyncKlayApi(Module):
     
     
     _fork_status: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_forkStatus", mungers=[default_root_munger]
+        namespace + "_" + "forkStatus".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def fork_status(self, *args) -> Any:
@@ -791,7 +815,7 @@ class AsyncKlayApi(Module):
     
     
     _gas_price: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_gasPrice", mungers=[default_root_munger]
+        namespace + "_" + "gasPrice".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def gas_price(self, *args) -> Any:
@@ -799,7 +823,7 @@ class AsyncKlayApi(Module):
     
     
     _get_account: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getAccount", mungers=[default_root_munger]
+        namespace + "_" + "getAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_account(self, *args) -> Any:
@@ -807,7 +831,7 @@ class AsyncKlayApi(Module):
     
     
     _get_account_key: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getAccountKey", mungers=[default_root_munger]
+        namespace + "_" + "getAccountKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_account_key(self, *args) -> Any:
@@ -815,7 +839,7 @@ class AsyncKlayApi(Module):
     
     
     _get_active_address_from_registry: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getActiveAddressFromRegistry", mungers=[default_root_munger]
+        namespace + "_" + "getActiveAddressFromRegistry".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_active_address_from_registry(self, *args) -> Any:
@@ -823,7 +847,7 @@ class AsyncKlayApi(Module):
     
     
     _get_all_records_from_registry: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getAllRecordsFromRegistry", mungers=[default_root_munger]
+        namespace + "_" + "getAllRecordsFromRegistry".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_all_records_from_registry(self, *args) -> Any:
@@ -831,7 +855,7 @@ class AsyncKlayApi(Module):
     
     
     _get_balance: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBalance", mungers=[default_root_munger]
+        namespace + "_" + "getBalance".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_balance(self, *args) -> Any:
@@ -839,7 +863,7 @@ class AsyncKlayApi(Module):
     
     
     _get_block_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockByHash", mungers=[default_root_munger]
+        namespace + "_" + "getBlockByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_by_hash(self, *args) -> Any:
@@ -847,7 +871,7 @@ class AsyncKlayApi(Module):
     
     
     _get_block_by_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getBlockByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_by_number(self, *args) -> Any:
@@ -855,7 +879,7 @@ class AsyncKlayApi(Module):
     
     
     _get_block_receipts: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockReceipts", mungers=[default_root_munger]
+        namespace + "_" + "getBlockReceipts".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_receipts(self, *args) -> Any:
@@ -863,7 +887,7 @@ class AsyncKlayApi(Module):
     
     
     _get_block_transaction_count_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockTransactionCountByHash", mungers=[default_root_munger]
+        namespace + "_" + "getBlockTransactionCountByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_transaction_count_by_hash(self, *args) -> Any:
@@ -871,7 +895,7 @@ class AsyncKlayApi(Module):
     
     
     _get_block_transaction_count_by_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockTransactionCountByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getBlockTransactionCountByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_transaction_count_by_number(self, *args) -> Any:
@@ -879,7 +903,7 @@ class AsyncKlayApi(Module):
     
     
     _get_block_with_consensus_info_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockWithConsensusInfoByHash", mungers=[default_root_munger]
+        namespace + "_" + "getBlockWithConsensusInfoByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_with_consensus_info_by_hash(self, *args) -> Any:
@@ -887,7 +911,7 @@ class AsyncKlayApi(Module):
     
     
     _get_block_with_consensus_info_by_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockWithConsensusInfoByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getBlockWithConsensusInfoByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_with_consensus_info_by_number(self, *args) -> Any:
@@ -895,7 +919,7 @@ class AsyncKlayApi(Module):
     
     
     _get_block_with_consensus_info_by_number_range: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlockWithConsensusInfoByNumberRange", mungers=[default_root_munger]
+        namespace + "_" + "getBlockWithConsensusInfoByNumberRange".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_block_with_consensus_info_by_number_range(self, *args) -> Any:
@@ -903,7 +927,7 @@ class AsyncKlayApi(Module):
     
     
     _get_bls_infos: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBlsInfos", mungers=[default_root_munger]
+        namespace + "_" + "getBlsInfos".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_bls_infos(self, *args) -> Any:
@@ -911,7 +935,7 @@ class AsyncKlayApi(Module):
     
     
     _get_chain_config: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getChainConfig", mungers=[default_root_munger]
+        namespace + "_" + "$getChainConfig".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_chain_config(self, *args) -> Any:
@@ -919,7 +943,7 @@ class AsyncKlayApi(Module):
     
     
     _get_code: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getCode", mungers=[default_root_munger]
+        namespace + "_" + "getCode".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_code(self, *args) -> Any:
@@ -927,7 +951,7 @@ class AsyncKlayApi(Module):
     
     
     _get_committee: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getCommittee", mungers=[default_root_munger]
+        namespace + "_" + "getCommittee".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_committee(self, *args) -> Any:
@@ -935,7 +959,7 @@ class AsyncKlayApi(Module):
     
     
     _get_committee_size: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getCommitteeSize", mungers=[default_root_munger]
+        namespace + "_" + "getCommitteeSize".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_committee_size(self, *args) -> Any:
@@ -943,7 +967,7 @@ class AsyncKlayApi(Module):
     
     
     _get_council: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getCouncil", mungers=[default_root_munger]
+        namespace + "_" + "getCouncil".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_council(self, *args) -> Any:
@@ -951,7 +975,7 @@ class AsyncKlayApi(Module):
     
     
     _get_council_size: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getCouncilSize", mungers=[default_root_munger]
+        namespace + "_" + "getCouncilSize".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_council_size(self, *args) -> Any:
@@ -959,7 +983,7 @@ class AsyncKlayApi(Module):
     
     
     _get_decoded_anchoring_transaction_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getDecodedAnchoringTransactionByHash", mungers=[default_root_munger]
+        namespace + "_" + "getDecodedAnchoringTransactionByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_decoded_anchoring_transaction_by_hash(self, *args) -> Any:
@@ -967,7 +991,7 @@ class AsyncKlayApi(Module):
     
     
     _get_filter_changes: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getFilterChanges", mungers=[default_root_munger]
+        namespace + "_" + "getFilterChanges".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_filter_changes(self, *args) -> Any:
@@ -975,7 +999,7 @@ class AsyncKlayApi(Module):
     
     
     _get_filter_logs: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getFilterLogs", mungers=[default_root_munger]
+        namespace + "_" + "getFilterLogs".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_filter_logs(self, *args) -> Any:
@@ -983,7 +1007,7 @@ class AsyncKlayApi(Module):
     
     
     _get_header_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getHeaderByHash", mungers=[default_root_munger]
+        namespace + "_" + "getHeaderByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_header_by_hash(self, *args) -> Any:
@@ -991,7 +1015,7 @@ class AsyncKlayApi(Module):
     
     
     _get_header_by_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getHeaderByNumber", mungers=[default_root_munger]
+        namespace + "_" + "getHeaderByNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_header_by_number(self, *args) -> Any:
@@ -999,15 +1023,23 @@ class AsyncKlayApi(Module):
     
     
     _get_logs: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getLogs", mungers=[default_root_munger]
+        namespace + "_" + "getLogs".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_logs(self, *args) -> Any:
         return await self._get_logs(*args)
     
     
+    _get_nodes_by_state: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "getNodesByState".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def get_nodes_by_state(self, *args) -> Any:
+        return await self._get_nodes_by_state(*args)
+    
+    
     _get_params: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getParams", mungers=[default_root_munger]
+        namespace + "_" + "$getParams".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_params(self, *args) -> Any:
@@ -1015,7 +1047,7 @@ class AsyncKlayApi(Module):
     
     
     _get_proof: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getProof", mungers=[default_root_munger]
+        namespace + "_" + "getProof".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_proof(self, *args) -> Any:
@@ -1023,7 +1055,7 @@ class AsyncKlayApi(Module):
     
     
     _get_raw_transaction_by_block_hash_and_index: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getRawTransactionByBlockHashAndIndex", mungers=[default_root_munger]
+        namespace + "_" + "getRawTransactionByBlockHashAndIndex".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_raw_transaction_by_block_hash_and_index(self, *args) -> Any:
@@ -1031,7 +1063,7 @@ class AsyncKlayApi(Module):
     
     
     _get_raw_transaction_by_block_number_and_index: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getRawTransactionByBlockNumberAndIndex", mungers=[default_root_munger]
+        namespace + "_" + "getRawTransactionByBlockNumberAndIndex".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_raw_transaction_by_block_number_and_index(self, *args) -> Any:
@@ -1039,7 +1071,7 @@ class AsyncKlayApi(Module):
     
     
     _get_raw_transaction_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getRawTransactionByHash", mungers=[default_root_munger]
+        namespace + "_" + "getRawTransactionByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_raw_transaction_by_hash(self, *args) -> Any:
@@ -1047,7 +1079,7 @@ class AsyncKlayApi(Module):
     
     
     _get_rewards: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getRewards", mungers=[default_root_munger]
+        namespace + "_" + "getRewards".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_rewards(self, *args) -> Any:
@@ -1055,7 +1087,7 @@ class AsyncKlayApi(Module):
     
     
     _get_staking_info: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getStakingInfo", mungers=[default_root_munger]
+        namespace + "_" + "getStakingInfo".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_staking_info(self, *args) -> Any:
@@ -1063,7 +1095,7 @@ class AsyncKlayApi(Module):
     
     
     _get_storage_at: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getStorageAt", mungers=[default_root_munger]
+        namespace + "_" + "getStorageAt".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_storage_at(self, *args) -> Any:
@@ -1071,7 +1103,7 @@ class AsyncKlayApi(Module):
     
     
     _get_total_supply: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getTotalSupply", mungers=[default_root_munger]
+        namespace + "_" + "getTotalSupply".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_total_supply(self, *args) -> Any:
@@ -1079,7 +1111,7 @@ class AsyncKlayApi(Module):
     
     
     _get_transaction_by_block_hash_and_index: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getTransactionByBlockHashAndIndex", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionByBlockHashAndIndex".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_transaction_by_block_hash_and_index(self, *args) -> Any:
@@ -1087,7 +1119,7 @@ class AsyncKlayApi(Module):
     
     
     _get_transaction_by_block_number_and_index: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getTransactionByBlockNumberAndIndex", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionByBlockNumberAndIndex".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_transaction_by_block_number_and_index(self, *args) -> Any:
@@ -1095,7 +1127,7 @@ class AsyncKlayApi(Module):
     
     
     _get_transaction_by_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getTransactionByHash", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionByHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_transaction_by_hash(self, *args) -> Any:
@@ -1103,7 +1135,7 @@ class AsyncKlayApi(Module):
     
     
     _get_transaction_by_sender_tx_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getTransactionBySenderTxHash", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionBySenderTxHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_transaction_by_sender_tx_hash(self, *args) -> Any:
@@ -1111,7 +1143,7 @@ class AsyncKlayApi(Module):
     
     
     _get_transaction_count: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getTransactionCount", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionCount".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_transaction_count(self, *args) -> Any:
@@ -1119,7 +1151,7 @@ class AsyncKlayApi(Module):
     
     
     _get_transaction_receipt: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getTransactionReceipt", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionReceipt".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_transaction_receipt(self, *args) -> Any:
@@ -1127,15 +1159,23 @@ class AsyncKlayApi(Module):
     
     
     _get_transaction_receipt_by_sender_tx_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getTransactionReceiptBySenderTxHash", mungers=[default_root_munger]
+        namespace + "_" + "getTransactionReceiptBySenderTxHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_transaction_receipt_by_sender_tx_hash(self, *args) -> Any:
         return await self._get_transaction_receipt_by_sender_tx_hash(*args)
     
     
+    _is_console_log_enabled: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "isConsoleLogEnabled".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def is_console_log_enabled(self, *args) -> Any:
+        return await self._is_console_log_enabled(*args)
+    
+    
     _is_contract_account: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_isContractAccount", mungers=[default_root_munger]
+        namespace + "_" + "isContractAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def is_contract_account(self, *args) -> Any:
@@ -1143,7 +1183,7 @@ class AsyncKlayApi(Module):
     
     
     _is_parallel_db_write: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_isParallelDbWrite", mungers=[default_root_munger]
+        namespace + "_" + "isParallelDBWrite".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def is_parallel_db_write(self, *args) -> Any:
@@ -1151,7 +1191,7 @@ class AsyncKlayApi(Module):
     
     
     _is_sender_tx_hash_indexing_enabled: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_isSenderTxHashIndexingEnabled", mungers=[default_root_munger]
+        namespace + "_" + "isSenderTxHashIndexingEnabled".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def is_sender_tx_hash_indexing_enabled(self, *args) -> Any:
@@ -1159,7 +1199,7 @@ class AsyncKlayApi(Module):
     
     
     _lower_bound_gas_price: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_lowerBoundGasPrice", mungers=[default_root_munger]
+        namespace + "_" + "lowerBoundGasPrice".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def lower_bound_gas_price(self, *args) -> Any:
@@ -1167,7 +1207,7 @@ class AsyncKlayApi(Module):
     
     
     _max_priority_fee_per_gas: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_maxPriorityFeePerGas", mungers=[default_root_munger]
+        namespace + "_" + "maxPriorityFeePerGas".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def max_priority_fee_per_gas(self, *args) -> Any:
@@ -1175,7 +1215,7 @@ class AsyncKlayApi(Module):
     
     
     _new_block_filter: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_newBlockFilter", mungers=[default_root_munger]
+        namespace + "_" + "newBlockFilter".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def new_block_filter(self, *args) -> Any:
@@ -1183,7 +1223,7 @@ class AsyncKlayApi(Module):
     
     
     _new_filter: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_newFilter", mungers=[default_root_munger]
+        namespace + "_" + "newFilter".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def new_filter(self, *args) -> Any:
@@ -1191,7 +1231,7 @@ class AsyncKlayApi(Module):
     
     
     _new_pending_transaction_filter: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_newPendingTransactionFilter", mungers=[default_root_munger]
+        namespace + "_" + "newPendingTransactionFilter".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def new_pending_transaction_filter(self, *args) -> Any:
@@ -1199,7 +1239,7 @@ class AsyncKlayApi(Module):
     
     
     _node_address: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_nodeAddress", mungers=[default_root_munger]
+        namespace + "_" + "nodeAddress".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def node_address(self, *args) -> Any:
@@ -1207,7 +1247,7 @@ class AsyncKlayApi(Module):
     
     
     _pending_transactions: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_pendingTransactions", mungers=[default_root_munger]
+        namespace + "_" + "pendingTransactions".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def pending_transactions(self, *args) -> Any:
@@ -1215,7 +1255,7 @@ class AsyncKlayApi(Module):
     
     
     _protocol_version: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_protocolVersion", mungers=[default_root_munger]
+        namespace + "_" + "protocolVersion".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def protocol_version(self, *args) -> Any:
@@ -1223,7 +1263,7 @@ class AsyncKlayApi(Module):
     
     
     _recover_from_message: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_recoverFromMessage", mungers=[default_root_munger]
+        namespace + "_" + "recoverFromMessage".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def recover_from_message(self, *args) -> Any:
@@ -1231,7 +1271,7 @@ class AsyncKlayApi(Module):
     
     
     _recover_from_transaction: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_recoverFromTransaction", mungers=[default_root_munger]
+        namespace + "_" + "recoverFromTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def recover_from_transaction(self, *args) -> Any:
@@ -1239,7 +1279,7 @@ class AsyncKlayApi(Module):
     
     
     _resend: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_resend", mungers=[default_root_munger]
+        namespace + "_" + "resend".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def resend(self, *args) -> Any:
@@ -1247,7 +1287,7 @@ class AsyncKlayApi(Module):
     
     
     _rewardbase: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_rewardbase", mungers=[default_root_munger]
+        namespace + "_" + "rewardbase".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def rewardbase(self, *args) -> Any:
@@ -1255,15 +1295,23 @@ class AsyncKlayApi(Module):
     
     
     _send_raw_transaction: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sendRawTransaction", mungers=[default_root_munger]
+        namespace + "_" + "sendRawTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def send_raw_transaction(self, *args) -> Any:
         return await self._send_raw_transaction(*args)
     
     
+    _send_raw_transactions: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "sendRawTransactions".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def send_raw_transactions(self, *args) -> Any:
+        return await self._send_raw_transactions(*args)
+    
+    
     _send_transaction: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sendTransaction", mungers=[default_root_munger]
+        namespace + "_" + "sendTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def send_transaction(self, *args) -> Any:
@@ -1271,7 +1319,7 @@ class AsyncKlayApi(Module):
     
     
     _send_transaction_as_fee_payer: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sendTransactionAsFeePayer", mungers=[default_root_munger]
+        namespace + "_" + "sendTransactionAsFeePayer".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def send_transaction_as_fee_payer(self, *args) -> Any:
@@ -1279,7 +1327,7 @@ class AsyncKlayApi(Module):
     
     
     _sha3: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sha3", mungers=[default_root_munger]
+        namespace + "_" + "sha3".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def sha3(self, *args) -> Any:
@@ -1287,7 +1335,7 @@ class AsyncKlayApi(Module):
     
     
     _sign: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sign", mungers=[default_root_munger]
+        namespace + "_" + "sign".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def sign(self, *args) -> Any:
@@ -1295,7 +1343,7 @@ class AsyncKlayApi(Module):
     
     
     _sign_transaction: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_signTransaction", mungers=[default_root_munger]
+        namespace + "_" + "signTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def sign_transaction(self, *args) -> Any:
@@ -1303,7 +1351,7 @@ class AsyncKlayApi(Module):
     
     
     _sign_transaction_as_fee_payer: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_signTransactionAsFeePayer", mungers=[default_root_munger]
+        namespace + "_" + "signTransactionAsFeePayer".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def sign_transaction_as_fee_payer(self, *args) -> Any:
@@ -1311,7 +1359,7 @@ class AsyncKlayApi(Module):
     
     
     _subscribe: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_subscribe", mungers=[default_root_munger]
+        namespace + "_" + "subscribe".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def subscribe(self, *args) -> Any:
@@ -1319,7 +1367,7 @@ class AsyncKlayApi(Module):
     
     
     _syncing: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_syncing", mungers=[default_root_munger]
+        namespace + "_" + "syncing".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def syncing(self, *args) -> Any:
@@ -1327,7 +1375,7 @@ class AsyncKlayApi(Module):
     
     
     _uninstall_filter: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_uninstallFilter", mungers=[default_root_munger]
+        namespace + "_" + "uninstallFilter".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def uninstall_filter(self, *args) -> Any:
@@ -1335,7 +1383,7 @@ class AsyncKlayApi(Module):
     
     
     _unsubscribe: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_unsubscribe", mungers=[default_root_munger]
+        namespace + "_" + "unsubscribe".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def unsubscribe(self, *args) -> Any:
@@ -1343,7 +1391,7 @@ class AsyncKlayApi(Module):
     
     
     _upper_bound_gas_price: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_upperBoundGasPrice", mungers=[default_root_munger]
+        namespace + "_" + "upperBoundGasPrice".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def upper_bound_gas_price(self, *args) -> Any:

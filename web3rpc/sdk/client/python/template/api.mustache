@@ -19,7 +19,7 @@ class {{classname}}(Module):
     {{#operation}}{{^vendorExtensions.x-delegate-to}}
     
     _{{operationId}}: Method[Callable[..., Any]] = Method(
-        namespace + "_{{#lambda.camelcase}}{{operationId}}{{/lambda.camelcase}}", mungers=[default_root_munger]
+        namespace + "_" + "{{operationIdOriginal}}".lstrip("$."), mungers=[default_root_munger]
     )
 
     def {{operationId}}(self, *args) -> Any:
@@ -34,7 +34,7 @@ class Async{{classname}}(Module):
     {{#operation}}{{^vendorExtensions.x-delegate-to}}
     
     _{{operationId}}: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_{{#lambda.camelcase}}{{operationId}}{{/lambda.camelcase}}", mungers=[default_root_munger]
+        namespace + "_" + "{{operationIdOriginal}}".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def {{operationId}}(self, *args) -> Any:

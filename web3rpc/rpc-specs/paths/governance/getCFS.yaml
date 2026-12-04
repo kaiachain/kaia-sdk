@@ -1,0 +1,98 @@
+openapi: "3.0.2"
+info:
+  title: KAIA OPEN API
+  version: "1.10.0"
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+
+servers:
+  - url: http://localhost:7151
+
+paths:
+  /governance/getCFS:
+    post:
+      operationId: getCFS
+      summary: "governance_getCFS"
+      description: |
+        Returns the cumulative VRank Candidate Failure Scores (CFS) through the specified block within its VRank epoch, keyed by candidate address. Each proposer reports the CandTesting candidates that did not answer its VRankPreprepare message in time. To limit false reports, the node discards each candidate's F highest per-proposer totals, where F is one third (rounded down) of the distinct block authors in the epoch so far, and sums the rest. A candidate that reaches the CFS threshold (initially 300) is not qualified at the next epoch transition. Querying a block before the Permissionless hardfork, or above the latest block, returns an error. A missing, `latest` or `pending` block number means the latest block. See [KIP-227](https://github.com/kaiachain/kips/blob/main/KIPs/kip-227.md).
+
+        **NOTE:**
+
+        *VRank scores are tracked on permissionless networks; the on-chain `vrank` block header field is populated after the Permissionless hardfork.*
+
+        **JSONRPC:** `governance_getCFS`
+      tags:
+        - governance
+
+      parameters:
+        - name: blockNumberOrTag
+          in: query
+          description: (optional) Integer or hexadecimal block number, or the string "earliest" or "latest" as in the default block parameter.
+          required: false
+          schema:
+            $ref: "../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../../components/requests/JsonRpcRequest.yaml#/components/schemas/JsonRpcRequest"
+                - $ref: "#/components/schemas/GovernanceGetCFSReq"
+
+      responses:
+        200:
+          description: Object - Map of candidate address to its Candidate Failure Score.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "../../components/responses/JsonRpcResponse.yaml#/components/schemas/JsonRpcResponse"
+                  - $ref: "#/components/schemas/GovernanceGetCFSResp"
+
+      x-codeSamples:
+        - lang: "Shell"
+          label: "Curl"
+          source:
+            $ref: "../../code-samples/curl/governance/getCFS.sh"
+        - lang: "JavaScript"
+          label: "Javascript"
+          source:
+            $ref: "../../code-samples/javascript/governance/getCFS.js"
+        - lang: "Python"
+          label: "Python"
+          source:
+            $ref: "../../code-samples/python/governance/getCFS.py"
+
+components:
+  schemas:
+    GovernanceGetCFSReq:
+      type: object
+      required:
+        - method
+        - params
+      properties:
+        method:
+          type: string
+          default: 'governance_getCFS'
+        params:
+          type: array
+          items:
+            properties:
+              BlockNumberOrTag:
+                $ref: "../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
+          example: ["latest"]
+
+    GovernanceGetCFSResp:
+      type: object
+      properties:
+        result:
+          type: object
+          description: Map of candidate address to its cumulative Candidate Failure Score within the VRank epoch.
+          additionalProperties:
+            type: number
+            description: Candidate Failure Score for the candidate.
+          example:
+            "0x207e38864b45a538733741dc1ff92eff9d1a6159": 0
+            "0x300dde981e7c3bb232b9051c1d479b3c0eb12bb1": 1

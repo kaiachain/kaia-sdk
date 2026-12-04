@@ -17,7 +17,9 @@ paths:
         - debug
       operationId: traceChain
       description: |
-        Returns the structured logs created during the execution of EVM between two blocks (excluding start) as a JSON object. This endpoint must be invoked via debug_subscribe as follows:
+        Returns the structured logs created during the execution of EVM between two blocks (excluding start) as a JSON object.
+
+        This method only works as a subscription. Call `debug_subscribe` with `traceChain` as the first parameter over a WebSocket or IPC connection, for example `{"method":"debug_subscribe","params":["traceChain",21,30,{}]}`. A plain HTTP request returns an error. The node then sends one result per block that has transactions, and one for the end block.
 
         **NOTE:** Don't trace too many blocks at the same time as it can overuse machine resources.
 
@@ -105,4 +107,44 @@ components:
       properties:
         result:
           type: object
-          description: Returns the structured logs created during the execution of EVM between two blocks as a JSON object. 
+          description: The trace of one block. The subscription delivers one of these objects for each block that has transactions, and one for the end block.
+          properties:
+            block:
+              type: string
+              format: hex
+              description: The block number.
+            hash:
+              type: string
+              format: 32-byte DATA
+              description: The block hash.
+            traces:
+              type: array
+              description: The trace of each transaction in the block, in order.
+              items:
+                type: object
+                properties:
+                  txHash:
+                    type: string
+                    format: 32-byte DATA
+                    description: The transaction hash.
+                  result:
+                    type: object
+                    description: The output of the tracer. With no tracer set, the structured logs as in `debug_traceTransaction`.
+                  error:
+                    type: string
+                    description: The error message, when tracing the transaction failed.
+          example: {
+            "block": "0xdfc5e92",
+            "hash": "0x22c61f7ddd870a0c160e383b0bbf361e0cd65215b3e519248e209cd471769129",
+            "traces": [
+              {
+                "txHash": "0x8d8b880c46e9e3a68fbb7e61ced9d3bee7dabc7fb514959db7f0e90e98a24d59",
+                "result": {
+                  "gas": 21000,
+                  "failed": false,
+                  "returnValue": "",
+                  "structLogs": []
+                }
+              }
+            ]
+          }

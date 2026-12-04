@@ -18,15 +18,23 @@ class GovernanceApi(Module):
     
     
     _chain_config: Method[Callable[..., Any]] = Method(
-        namespace + "_chainConfig", mungers=[default_root_munger]
+        namespace + "_" + "chainConfig".lstrip("$."), mungers=[default_root_munger]
     )
 
     def chain_config(self, *args) -> Any:
         return self._chain_config(*args)
     
     
+    _get_cfs: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "getCFS".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def get_cfs(self, *args) -> Any:
+        return self._get_cfs(*args)
+    
+    
     _get_chain_config: Method[Callable[..., Any]] = Method(
-        namespace + "_getChainConfig", mungers=[default_root_munger]
+        namespace + "_" + "getChainConfig".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_chain_config(self, *args) -> Any:
@@ -34,15 +42,23 @@ class GovernanceApi(Module):
     
     
     _get_params: Method[Callable[..., Any]] = Method(
-        namespace + "_getParams", mungers=[default_root_munger]
+        namespace + "_" + "getParams".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_params(self, *args) -> Any:
         return self._get_params(*args)
     
     
+    _get_pfs: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "getPFS".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def get_pfs(self, *args) -> Any:
+        return self._get_pfs(*args)
+    
+    
     _get_rewards_accumulated: Method[Callable[..., Any]] = Method(
-        namespace + "_getRewardsAccumulated", mungers=[default_root_munger]
+        namespace + "_" + "getRewardsAccumulated".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_rewards_accumulated(self, *args) -> Any:
@@ -50,7 +66,7 @@ class GovernanceApi(Module):
     
     
     _get_staking_info: Method[Callable[..., Any]] = Method(
-        namespace + "_getStakingInfo", mungers=[default_root_munger]
+        namespace + "_" + "getStakingInfo".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_staking_info(self, *args) -> Any:
@@ -58,7 +74,7 @@ class GovernanceApi(Module):
     
     
     _idx_cache: Method[Callable[..., Any]] = Method(
-        namespace + "_idxCache", mungers=[default_root_munger]
+        namespace + "_" + "idxCache".lstrip("$."), mungers=[default_root_munger]
     )
 
     def idx_cache(self, *args) -> Any:
@@ -66,7 +82,7 @@ class GovernanceApi(Module):
     
     
     _idx_cache_from_db: Method[Callable[..., Any]] = Method(
-        namespace + "_idxCacheFromDb", mungers=[default_root_munger]
+        namespace + "_" + "idxCacheFromDb".lstrip("$."), mungers=[default_root_munger]
     )
 
     def idx_cache_from_db(self, *args) -> Any:
@@ -74,7 +90,7 @@ class GovernanceApi(Module):
     
     
     _item_cache_from_db: Method[Callable[..., Any]] = Method(
-        namespace + "_itemCacheFromDb", mungers=[default_root_munger]
+        namespace + "_" + "itemCacheFromDb".lstrip("$."), mungers=[default_root_munger]
     )
 
     def item_cache_from_db(self, *args) -> Any:
@@ -82,7 +98,7 @@ class GovernanceApi(Module):
     
     
     _my_votes: Method[Callable[..., Any]] = Method(
-        namespace + "_myVotes", mungers=[default_root_munger]
+        namespace + "_" + "myVotes".lstrip("$."), mungers=[default_root_munger]
     )
 
     def my_votes(self, *args) -> Any:
@@ -90,7 +106,7 @@ class GovernanceApi(Module):
     
     
     _my_voting_power: Method[Callable[..., Any]] = Method(
-        namespace + "_myVotingPower", mungers=[default_root_munger]
+        namespace + "_" + "myVotingPower".lstrip("$."), mungers=[default_root_munger]
     )
 
     def my_voting_power(self, *args) -> Any:
@@ -98,7 +114,7 @@ class GovernanceApi(Module):
     
     
     _node_address: Method[Callable[..., Any]] = Method(
-        namespace + "_nodeAddress", mungers=[default_root_munger]
+        namespace + "_" + "nodeAddress".lstrip("$."), mungers=[default_root_munger]
     )
 
     def node_address(self, *args) -> Any:
@@ -106,7 +122,7 @@ class GovernanceApi(Module):
     
     
     _pending_changes: Method[Callable[..., Any]] = Method(
-        namespace + "_pendingChanges", mungers=[default_root_munger]
+        namespace + "_" + "pendingChanges".lstrip("$."), mungers=[default_root_munger]
     )
 
     def pending_changes(self, *args) -> Any:
@@ -114,15 +130,23 @@ class GovernanceApi(Module):
     
     
     _show_tally: Method[Callable[..., Any]] = Method(
-        namespace + "_showTally", mungers=[default_root_munger]
+        namespace + "_" + "showTally".lstrip("$."), mungers=[default_root_munger]
     )
 
     def show_tally(self, *args) -> Any:
         return self._show_tally(*args)
     
     
+    _status: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "$status".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def status(self, *args) -> Any:
+        return self._status(*args)
+    
+    
     _total_voting_power: Method[Callable[..., Any]] = Method(
-        namespace + "_totalVotingPower", mungers=[default_root_munger]
+        namespace + "_" + "totalVotingPower".lstrip("$."), mungers=[default_root_munger]
     )
 
     def total_voting_power(self, *args) -> Any:
@@ -130,7 +154,7 @@ class GovernanceApi(Module):
     
     
     _vote: Method[Callable[..., Any]] = Method(
-        namespace + "_vote", mungers=[default_root_munger]
+        namespace + "_" + "vote".lstrip("$."), mungers=[default_root_munger]
     )
 
     def vote(self, *args) -> Any:
@@ -138,7 +162,7 @@ class GovernanceApi(Module):
     
     
     _votes: Method[Callable[..., Any]] = Method(
-        namespace + "_votes", mungers=[default_root_munger]
+        namespace + "_" + "votes".lstrip("$."), mungers=[default_root_munger]
     )
 
     def votes(self, *args) -> Any:
@@ -151,15 +175,23 @@ class AsyncGovernanceApi(Module):
     
     
     _chain_config: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_chainConfig", mungers=[default_root_munger]
+        namespace + "_" + "chainConfig".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def chain_config(self, *args) -> Any:
         return await self._chain_config(*args)
     
     
+    _get_cfs: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "getCFS".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def get_cfs(self, *args) -> Any:
+        return await self._get_cfs(*args)
+    
+    
     _get_chain_config: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getChainConfig", mungers=[default_root_munger]
+        namespace + "_" + "getChainConfig".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_chain_config(self, *args) -> Any:
@@ -167,15 +199,23 @@ class AsyncGovernanceApi(Module):
     
     
     _get_params: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getParams", mungers=[default_root_munger]
+        namespace + "_" + "getParams".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_params(self, *args) -> Any:
         return await self._get_params(*args)
     
     
+    _get_pfs: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "getPFS".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def get_pfs(self, *args) -> Any:
+        return await self._get_pfs(*args)
+    
+    
     _get_rewards_accumulated: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getRewardsAccumulated", mungers=[default_root_munger]
+        namespace + "_" + "getRewardsAccumulated".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_rewards_accumulated(self, *args) -> Any:
@@ -183,7 +223,7 @@ class AsyncGovernanceApi(Module):
     
     
     _get_staking_info: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getStakingInfo", mungers=[default_root_munger]
+        namespace + "_" + "getStakingInfo".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_staking_info(self, *args) -> Any:
@@ -191,7 +231,7 @@ class AsyncGovernanceApi(Module):
     
     
     _idx_cache: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_idxCache", mungers=[default_root_munger]
+        namespace + "_" + "idxCache".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def idx_cache(self, *args) -> Any:
@@ -199,7 +239,7 @@ class AsyncGovernanceApi(Module):
     
     
     _idx_cache_from_db: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_idxCacheFromDb", mungers=[default_root_munger]
+        namespace + "_" + "idxCacheFromDb".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def idx_cache_from_db(self, *args) -> Any:
@@ -207,7 +247,7 @@ class AsyncGovernanceApi(Module):
     
     
     _item_cache_from_db: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_itemCacheFromDb", mungers=[default_root_munger]
+        namespace + "_" + "itemCacheFromDb".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def item_cache_from_db(self, *args) -> Any:
@@ -215,7 +255,7 @@ class AsyncGovernanceApi(Module):
     
     
     _my_votes: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_myVotes", mungers=[default_root_munger]
+        namespace + "_" + "myVotes".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def my_votes(self, *args) -> Any:
@@ -223,7 +263,7 @@ class AsyncGovernanceApi(Module):
     
     
     _my_voting_power: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_myVotingPower", mungers=[default_root_munger]
+        namespace + "_" + "myVotingPower".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def my_voting_power(self, *args) -> Any:
@@ -231,7 +271,7 @@ class AsyncGovernanceApi(Module):
     
     
     _node_address: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_nodeAddress", mungers=[default_root_munger]
+        namespace + "_" + "nodeAddress".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def node_address(self, *args) -> Any:
@@ -239,7 +279,7 @@ class AsyncGovernanceApi(Module):
     
     
     _pending_changes: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_pendingChanges", mungers=[default_root_munger]
+        namespace + "_" + "pendingChanges".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def pending_changes(self, *args) -> Any:
@@ -247,15 +287,23 @@ class AsyncGovernanceApi(Module):
     
     
     _show_tally: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_showTally", mungers=[default_root_munger]
+        namespace + "_" + "showTally".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def show_tally(self, *args) -> Any:
         return await self._show_tally(*args)
     
     
+    _status: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "$status".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def status(self, *args) -> Any:
+        return await self._status(*args)
+    
+    
     _total_voting_power: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_totalVotingPower", mungers=[default_root_munger]
+        namespace + "_" + "totalVotingPower".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def total_voting_power(self, *args) -> Any:
@@ -263,7 +311,7 @@ class AsyncGovernanceApi(Module):
     
     
     _vote: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_vote", mungers=[default_root_munger]
+        namespace + "_" + "vote".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def vote(self, *args) -> Any:
@@ -271,7 +319,7 @@ class AsyncGovernanceApi(Module):
     
     
     _votes: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_votes", mungers=[default_root_munger]
+        namespace + "_" + "votes".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def votes(self, *args) -> Any:

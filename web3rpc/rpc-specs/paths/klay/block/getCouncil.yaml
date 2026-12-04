@@ -25,6 +25,8 @@ paths:
 
         *On permissionless networks, this method reads the council from the state at the queried block. Non-archive (pruned) nodes only retain recent state, so querying historical blocks requires an archive node; otherwise it fails with a "missing trie node" error.*
 
+        *Since the Permissionless hardfork, the council consists of nodes in the ValActive and ValPaused states.*
+
         **JSONRPC:** `klay_getCouncil`
       tags:
         - klay

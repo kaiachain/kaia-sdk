@@ -15,15 +15,17 @@ paths:
       operationId: .getNodesByState
       summary: "[Block] kaia_getNodesByState"
       description: |
-        Returns the nodes registered in the validator set at the specified block, keyed by node address, optionally filtered by lifecycle state. If the state filter is not set, all nodes are returned. If the block parameter is not set, the latest block is used.
+        Returns the validator nodes at the specified block, keyed by node address, filtered by lifecycle state. If the states array is empty, returns all nodes.
 
-        Each entry reports the node's lifecycle `state` and the metadata that drives its transitions. Valid state values are `Registered`, `CandReady`, `CandTesting`, `ValInactive`, `ValReady`, `ValActive`, `ValPaused`, and `ValExiting`.
+        The returned states are the states used for block N, derived from the state of block N-1 with the validator transitions for block N applied.
+
+        Each entry reports the node's lifecycle `state` and the metadata that drives its transitions. Valid state values are `Registered`, `CandReady`, `CandTesting`, `ValInactive`, `ValReady`, `ValActive`, `ValPaused`, and `ValExiting`. Nodes in the `Registered` state are not returned, so filtering by `Registered` returns an empty result.
 
         **NOTE:**
 
         *This method is available only on permissionless networks. Querying a block before the Permissionless hardfork returns an error.*
 
-        *This method reads the node states from the state at the queried block. Non-archive (pruned) nodes only retain recent state, so querying historical blocks requires an archive node; otherwise it fails with a "missing trie node" error.*
+        *This method reads the node states from the state of the block before the queried block. Non-archive (pruned) nodes only retain recent state, so querying historical blocks requires an archive node; otherwise it fails with a "missing trie node" error.*
 
         **JSONRPC:** `kaia_getNodesByState`
       tags:
@@ -32,14 +34,14 @@ paths:
       parameters:
         - name: blockNumberOrTag
           in: query
-          description: (optional) Integer or hexadecimal block number, or the string "earliest" or "latest" as in the default block parameter.
-          required: false
+          description: Integer or hexadecimal block number, or the string "earliest" or "latest" as in the default block parameter.
+          required: true
           schema:
             $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
         - name: states
           in: query
-          description: (optional) Array of node-state strings to filter by. When omitted or empty, nodes in all states are returned.
-          required: false
+          description: Array of lifecycle states to include. Pass an empty array to return nodes in all states. This argument is required, omitting it returns an error.
+          required: true
           schema:
             type: array
             items:
@@ -105,7 +107,7 @@ components:
                 $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
               States:
                 type: array
-                description: Array of node-state strings to filter by. When omitted or empty, nodes in all states are returned.
+                description: Array of lifecycle states to include. Pass an empty array (`[]`) to return nodes in all states.
                 items:
                   type: string
           example: ["latest", ["ValActive"]]
@@ -124,8 +126,9 @@ components:
                 description: Lifecycle state of the node.
                 example: "ValActive"
               stakingAmount:
-                type: number
-                description: Staked amount in KAIA unit.
+                type: integer
+                format: int64
+                description: Effective staking amount (staking minus unstaking) of the node's CnStaking contract, in whole KAIA, rounded down. Consensus Liquidity is not included.
                 example: 5000000
               idleTimeout:
                 type: string

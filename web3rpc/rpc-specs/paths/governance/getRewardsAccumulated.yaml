@@ -19,6 +19,8 @@ paths:
 
         **NOTE**: Prior to Kaia v2.0.0, the firstBlockTime and lastBlockTime fields were human-readable time string. In Kaia v2.0.0 or later, the fields are unix timestamps.
 
+        **NOTE:** *Since the Permissionless hardfork, the staking reward distribution uses the reward-eligible nodes for each rewarded block: ValActive nodes, including suspended validators.*
+
         **JSONRPC:** `governance_getRewardsAccumulated`
 
       tags:

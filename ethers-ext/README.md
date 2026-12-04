@@ -8,6 +8,13 @@ Ethers.js Extension for Kaia offers:
   Kaia-specific RPCs.
 - Drop-in replacement to `ethers.Web3Provider` to work with both MetaMask (`window.ethereum`) and Kaikas (`window.klaytn`)
 
+## Version support
+
+- **ethers v6** (`@kaiachain/ethers-ext/v6`): recommended. All new features are added here.
+- **ethers v5** (`@kaiachain/ethers-ext/v5`): security fixes only. It gets no new features and is not updated for future Kaia hardforks.
+
+Always import from `@kaiachain/ethers-ext/v6` or `@kaiachain/ethers-ext/v5`. The import path without a version sub-path currently resolves to v5 and is planned to change to v6 in a future major release.
+
 ## Note for ethers v6
 
 `@kaiachain/ethers-ext` supports both ethers v5 and v6. However, you need to use the right packages which are specified for each `ethers` version. So ethers v5 must be used with packages from `@kaiachain/ethers-ext/v5` and ethers v6 is only compatible with `@kaiachain/ethers-ext/v6`.

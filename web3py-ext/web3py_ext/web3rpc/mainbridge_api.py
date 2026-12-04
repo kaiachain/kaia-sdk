@@ -18,7 +18,7 @@ class MainbridgeApi(Module):
     
     
     _add_peer: Method[Callable[..., Any]] = Method(
-        namespace + "_addPeer", mungers=[default_root_munger]
+        namespace + "_" + "addPeer".lstrip("$."), mungers=[default_root_munger]
     )
 
     def add_peer(self, *args) -> Any:
@@ -26,7 +26,7 @@ class MainbridgeApi(Module):
     
     
     _convert_child_chain_block_hash_to_parent_chain_tx_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_convertChildChainBlockHashToParentChainTxHash", mungers=[default_root_munger]
+        namespace + "_" + "convertChildChainBlockHashToParentChainTxHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def convert_child_chain_block_hash_to_parent_chain_tx_hash(self, *args) -> Any:
@@ -34,7 +34,7 @@ class MainbridgeApi(Module):
     
     
     _get_child_chain_indexing_enabled: Method[Callable[..., Any]] = Method(
-        namespace + "_getChildChainIndexingEnabled", mungers=[default_root_munger]
+        namespace + "_" + "getChildChainIndexingEnabled".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_child_chain_indexing_enabled(self, *args) -> Any:
@@ -42,7 +42,7 @@ class MainbridgeApi(Module):
     
     
     _node_info: Method[Callable[..., Any]] = Method(
-        namespace + "_nodeInfo", mungers=[default_root_munger]
+        namespace + "_" + "nodeInfo".lstrip("$."), mungers=[default_root_munger]
     )
 
     def node_info(self, *args) -> Any:
@@ -50,7 +50,7 @@ class MainbridgeApi(Module):
     
     
     _remove_peer: Method[Callable[..., Any]] = Method(
-        namespace + "_removePeer", mungers=[default_root_munger]
+        namespace + "_" + "removePeer".lstrip("$."), mungers=[default_root_munger]
     )
 
     def remove_peer(self, *args) -> Any:
@@ -63,7 +63,7 @@ class AsyncMainbridgeApi(Module):
     
     
     _add_peer: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_addPeer", mungers=[default_root_munger]
+        namespace + "_" + "addPeer".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def add_peer(self, *args) -> Any:
@@ -71,7 +71,7 @@ class AsyncMainbridgeApi(Module):
     
     
     _convert_child_chain_block_hash_to_parent_chain_tx_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_convertChildChainBlockHashToParentChainTxHash", mungers=[default_root_munger]
+        namespace + "_" + "convertChildChainBlockHashToParentChainTxHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def convert_child_chain_block_hash_to_parent_chain_tx_hash(self, *args) -> Any:
@@ -79,7 +79,7 @@ class AsyncMainbridgeApi(Module):
     
     
     _get_child_chain_indexing_enabled: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getChildChainIndexingEnabled", mungers=[default_root_munger]
+        namespace + "_" + "getChildChainIndexingEnabled".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_child_chain_indexing_enabled(self, *args) -> Any:
@@ -87,7 +87,7 @@ class AsyncMainbridgeApi(Module):
     
     
     _node_info: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_nodeInfo", mungers=[default_root_munger]
+        namespace + "_" + "nodeInfo".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def node_info(self, *args) -> Any:
@@ -95,7 +95,7 @@ class AsyncMainbridgeApi(Module):
     
     
     _remove_peer: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_removePeer", mungers=[default_root_munger]
+        namespace + "_" + "removePeer".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def remove_peer(self, *args) -> Any:

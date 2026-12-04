@@ -19,6 +19,8 @@ paths:
       description: |
         Returns the reward distribution result about a block by block number, including the rewardees and their shares. If the parameter is not set, it returns the reward distribution at the latest block.
 
+        **NOTE:** *Since the Permissionless hardfork, the staking reward distribution uses the reward-eligible nodes for each rewarded block: ValActive nodes, including suspended validators.*
+
         **JSONRPC:** `kaia_getRewards`
 
       parameters:

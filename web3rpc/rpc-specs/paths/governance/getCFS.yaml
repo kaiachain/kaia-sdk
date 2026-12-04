@@ -15,7 +15,7 @@ paths:
       operationId: getCFS
       summary: "governance_getCFS"
       description: |
-        Returns the VRank Consensus Failure Scores (CFS) for all validators at the specified block, keyed by validator address. A higher score indicates more consensus failures attributed to the validator. If the block parameter is not set, the latest block is used.
+        Returns the cumulative VRank Candidate Failure Scores (CFS) through the specified block within its VRank epoch, keyed by candidate address. Each proposer reports the CandTesting candidates that did not answer its VRankPreprepare message in time. To limit false reports, the node discards each candidate's F highest per-proposer totals, where F is one third (rounded down) of the distinct block authors in the epoch so far, and sums the rest. A candidate that reaches the CFS threshold (initially 300) is not qualified at the next epoch transition. Querying a block before the Permissionless hardfork, or above the latest block, returns an error. A missing, `latest` or `pending` block number means the latest block. See [KIP-227](https://github.com/kaiachain/kips/blob/main/KIPs/kip-227.md).
 
         **NOTE:**
 
@@ -43,7 +43,7 @@ paths:
 
       responses:
         200:
-          description: Object - Map of validator address to its Consensus Failure Score.
+          description: Object - Map of candidate address to its Candidate Failure Score.
           content:
             application/json:
               schema:
@@ -89,10 +89,10 @@ components:
       properties:
         result:
           type: object
-          description: Map of validator address to its Consensus Failure Score.
+          description: Map of candidate address to its cumulative Candidate Failure Score within the VRank epoch.
           additionalProperties:
             type: number
-            description: Consensus Failure Score for the validator.
+            description: Candidate Failure Score for the candidate.
           example:
             "0x207e38864b45a538733741dc1ff92eff9d1a6159": 0
             "0x300dde981e7c3bb232b9051c1d479b3c0eb12bb1": 1

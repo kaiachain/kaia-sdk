@@ -24,6 +24,10 @@ so methods with the same name in different namespaces can clash.
 3. `klay` namespace: use the plain name. Only when the generated code clashes
    with another namespace, put a `$` in front. Today that is `$getChainConfig`
    and `$getParams` (both also exist in `governance`).
+   One method outside `klay` needs it too: `$status` in `governance`, because
+   `status` also exists in `txpool`. Do not rename it to `governanceStatus`.
+   The generated clients would then call `governance_governanceStatus`, which
+   the node does not have.
 4. All other namespaces: plain name, no marker.
 5. The markers are not part of the RPC name. The generated clients drop a
    leading `.` or `$`, so the node still receives `klay_getChainConfig`.

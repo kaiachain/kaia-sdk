@@ -73,14 +73,6 @@ class GovernanceApi(Module):
         return self._get_staking_info(*args)
     
     
-    _governance_status: Method[Callable[..., Any]] = Method(
-        namespace + "_" + "governanceStatus".lstrip("$."), mungers=[default_root_munger]
-    )
-
-    def governance_status(self, *args) -> Any:
-        return self._governance_status(*args)
-    
-    
     _idx_cache: Method[Callable[..., Any]] = Method(
         namespace + "_" + "idxCache".lstrip("$."), mungers=[default_root_munger]
     )
@@ -143,6 +135,14 @@ class GovernanceApi(Module):
 
     def show_tally(self, *args) -> Any:
         return self._show_tally(*args)
+    
+    
+    _status: Method[Callable[..., Any]] = Method(
+        namespace + "_" + "$status".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    def status(self, *args) -> Any:
+        return self._status(*args)
     
     
     _total_voting_power: Method[Callable[..., Any]] = Method(
@@ -230,14 +230,6 @@ class AsyncGovernanceApi(Module):
         return await self._get_staking_info(*args)
     
     
-    _governance_status: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_" + "governanceStatus".lstrip("$."), mungers=[default_root_munger]
-    )
-
-    async def governance_status(self, *args) -> Any:
-        return await self._governance_status(*args)
-    
-    
     _idx_cache: Method[Callable[..., Awaitable[Any]]] = Method(
         namespace + "_" + "idxCache".lstrip("$."), mungers=[default_root_munger]
     )
@@ -300,6 +292,14 @@ class AsyncGovernanceApi(Module):
 
     async def show_tally(self, *args) -> Any:
         return await self._show_tally(*args)
+    
+    
+    _status: Method[Callable[..., Awaitable[Any]]] = Method(
+        namespace + "_" + "$status".lstrip("$."), mungers=[default_root_munger]
+    )
+
+    async def status(self, *args) -> Any:
+        return await self._status(*args)
     
     
     _total_voting_power: Method[Callable[..., Awaitable[Any]]] = Method(

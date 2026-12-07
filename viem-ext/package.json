@@ -35,6 +35,9 @@
     }
   },
   "scripts": {
+    "lint": "npm run lint:check",
+    "lint:check": "eslint src tests --cache --quiet",
+    "lint:fix": "eslint src tests --cache --fix",
     "test": "vitest run --maxConcurrency 1",
     "test:watch": "vitest",
     "build": "tsc && tsc -p tsconfig.cjs.json"
@@ -48,6 +51,9 @@
   "devDependencies": {
     "@kaiachain/viem-ext": "file:./dist/cjs",
     "@types/lodash": "^4.17.13",
+    "@typescript-eslint/eslint-plugin": "^6.1.0",
+    "@typescript-eslint/parser": "^6.1.0",
+    "eslint": "^8.45.0",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "vitest": "^3.0.7"

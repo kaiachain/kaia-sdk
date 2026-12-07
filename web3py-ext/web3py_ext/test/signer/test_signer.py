@@ -45,7 +45,9 @@ class TestSigner(BaseTesting):
         value_transfer_tx = {
             'from': self.user.address,
             'to': self.user.address,
-            'value': Web3.to_peb(10, "klay"),
+            # Keep the amount small: fill_transaction estimates gas on Kairos,
+            # which fails when the shared test account holds less than this.
+            'value': Web3.to_peb("0.01", "klay"),
         }
         value_transfer_tx = fill_transaction(value_transfer_tx, self.web3)
         signed_tx = Account.sign_transaction(value_transfer_tx, self.user.key)

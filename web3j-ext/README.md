@@ -1,5 +1,7 @@
 # Web3j extension for Kaia
 
+> **Deprecated.** `web3j-ext` gets no new features or releases. Do not start new projects on it. For standard Ethereum-style transactions in Java, use [web3j](https://docs.web3j.io/) directly. For Kaia-specific features such as fee delegation, use [ethers-ext](../ethers-ext) (ethers v6), [viem-ext](../viem-ext) or [web3py-ext](../web3py-ext).
+
 ## Requirements
 ### Setting Java
 - Use java version: 11 <= v <= 18

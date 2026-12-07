@@ -88,7 +88,7 @@ jobs:
         shell: bash
         run: |
           cd ethers-ext && npm install && npm run build &&\
-          npx pnpm --filter "@kaiachain/*" -r publish --dry-run --publish-branch main --no-git-check --access=public && cd -
+          npx pnpm --filter "@kaiachain/*" -r publish --dry-run --publish-branch main --no-git-checks --access=public && cd -
             
       - name: generate web3rpc-javascript sdk
         if: steps.verify-changed-files.outputs.web3rpc-javascript_any_changed == 'true' 
@@ -97,18 +97,18 @@ jobs:
           cd web3rpc/sdk/client/javascript && bash -x javascript-generate.sh && cd - &&\
           node web3rpc/sdk/client/javascript/smoke-test.js &&\
           cd web3rpc/sdk/client/javascript/openapi &&\
-          npx pnpm --filter "@kaiachain/*" -r publish --dry-run --publish-branch main --no-git-check --access=public && cd -
+          npx pnpm --filter "@kaiachain/*" -r publish --dry-run --publish-branch main --no-git-checks --access=public && cd -
 
       - name: generate js-ext-core sdk
         if: steps.verify-changed-files.outputs.js-ext-core_any_changed == 'true' 
         shell: bash
         run: |
           cd js-ext-core && npm install && npm run build &&\
-          npx pnpm --filter "@kaiachain/*" -r publish --dry-run --publish-branch main --no-git-check --access=public && cd -
+          npx pnpm --filter "@kaiachain/*" -r publish --dry-run --publish-branch main --no-git-checks --access=public && cd -
 
       - name: generate viem-ext sdk
         if: steps.verify-changed-files.outputs.viem-ext_any_changed == 'true' 
         shell: bash
         run: |
           cd viem-ext && npm install && npm run build &&\
-          npx pnpm --filter "@kaiachain/*" -r publish --dry-run --publish-branch main --no-git-check --access=public && cd -
+          npx pnpm --filter "@kaiachain/*" -r publish --dry-run --publish-branch main --no-git-checks --access=public && cd -

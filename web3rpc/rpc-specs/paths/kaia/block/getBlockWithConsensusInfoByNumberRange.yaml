@@ -15,7 +15,9 @@ paths:
       operationId: .getBlockWithConsensusInfoByNumberRange
       summary: "[Block] kaia_getBlockWithConsensusInfoByNumberRange"
       description: |
-        Returns a block with consensus information matched by the given block hash or block number.
+        Returns the blocks with consensus information from the start block to the end block, inclusive, keyed by block number in hexadecimal.
+
+        **NOTE:** *At most 50 blocks can be requested, counting both ends of the range. Since Kaia v3.0.0 a 51-block range is rejected; earlier versions accepted it.*
 
         **JSONRPC:** `kaia_getBlockWithConsensusInfoByNumberRange`
 
@@ -23,18 +25,18 @@ paths:
         - kaia
 
       parameters:
-        - name: blockHashOrBlockNumber
+        - name: startBlockNumber
           in: query
-          description: The block hash or block number. Or the string "genesis" or "latest".
+          description: The first block number of the range (inclusive). Use a block number or "earliest". The tags "latest" and "pending" are not accepted and return an error.
           required: true
           schema:
-            $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrHashOrTag"
-        - name: range
+            $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
+        - name: endBlockNumber
           in: query
-          description: The range
+          description: The last block number of the range (inclusive). Use a block number, the tags "latest" and "pending" are not accepted. It must not be smaller than startBlockNumber, must not be larger than the latest block, and the range must not exceed 50 blocks.
           required: true
           schema:
-            type: number
+            $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
 
       requestBody:
         content:
@@ -84,11 +86,11 @@ components:
           type: array
           items:
             properties:
-              BlockNumberOrHashOrTag:  
-                $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrHashOrTag"
-              Range:
-                type: number
-                title: Range
+              StartBlockNumber:
+                $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
+              EndBlockNumber:
+                $ref: "../../../components/schemas/common/Common.yaml#/components/schemas/BlockNumberOrTag"
+          example: ["0x1", "0x2"]
 
     KaiaGetBlockWithConsensusInfoByNumberRangeResp:
       type: object
@@ -188,6 +190,8 @@ components:
               type: string
             voteData:
               type: string
+            vrank:
+              type: string
           description: Object - A block object with consensus information (a proposer and a list of committee members)
           example:
             {
@@ -240,7 +244,8 @@ components:
                   }
               ],
               transactionsRoot: '0xac418c96f7386a3343d149eeb29e48e28905525dda2e5afe55b0661f9ab01aca',
-              voteData: '0x'
+              voteData: '0x',
+              vrank: '0xf8cdc001f8c9b841c7ef7a1cc1a8a645fbde72b53dc0c56a9cba70c26e036f4c22701f07a2f8cd0d5153f89e5a2403ae4906af0f49c906fc3367e083d56aa49a51eacb8207c5a12b01b841493d9ae986fd0f4e175c2df69e5f90c2038048dbdddbf7e81e70bbb67e472d505448f587c526811b50f3d8f1d65c82d79259cf0a81dbb89eaaeb918961ec2f8301b8411d320a180ba3877f08e94837a738ccec085618da276a18e97222ee361927805f419849639b2e5b828cab4c61b6b0583d47bacf4e95c3354d31a8971715b0b94f00'
             }
 
     GetBlockWithConsensusInfoByNumberRangeObject:
@@ -344,3 +349,7 @@ components:
           type: string
           format: DATA
           description: RLP encoded governance vote of the proposer
+        vrank:
+          type: string
+          format: DATA
+          description: RLP-encoded VRank payload of KIP-227 (`Report` address list, `ParentRound`, `ParentCommittedSeal`), or `0x` when every member is empty. In an epoch-start block (block number divisible by `vrankEpoch`), `Report` lists the CandTesting candidates of the new epoch; in other blocks it lists the candidates that failed to respond. Returned since the Permissionless hardfork (Kaia v3.0.0).

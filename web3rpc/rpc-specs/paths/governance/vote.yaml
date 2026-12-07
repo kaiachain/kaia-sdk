@@ -39,6 +39,11 @@ paths:
         </tr>
         </table>
 
+        **NOTE:** *Since the Permissionless hardfork, votes for the following keys are rejected:*
+        - `governance.addvalidator`
+        - `governance.removevalidator`
+        - `istanbul.committeesize`
+
       tags:
         - governance
 

@@ -18,7 +18,7 @@ class TxpoolApi(Module):
     
     
     _content: Method[Callable[..., Any]] = Method(
-        namespace + "_content", mungers=[default_root_munger]
+        namespace + "_" + "content".lstrip("$."), mungers=[default_root_munger]
     )
 
     def content(self, *args) -> Any:
@@ -26,7 +26,7 @@ class TxpoolApi(Module):
     
     
     _inspect: Method[Callable[..., Any]] = Method(
-        namespace + "_inspect", mungers=[default_root_munger]
+        namespace + "_" + "inspect".lstrip("$."), mungers=[default_root_munger]
     )
 
     def inspect(self, *args) -> Any:
@@ -34,7 +34,7 @@ class TxpoolApi(Module):
     
     
     _status: Method[Callable[..., Any]] = Method(
-        namespace + "_status", mungers=[default_root_munger]
+        namespace + "_" + "status".lstrip("$."), mungers=[default_root_munger]
     )
 
     def status(self, *args) -> Any:
@@ -47,7 +47,7 @@ class AsyncTxpoolApi(Module):
     
     
     _content: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_content", mungers=[default_root_munger]
+        namespace + "_" + "content".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def content(self, *args) -> Any:
@@ -55,7 +55,7 @@ class AsyncTxpoolApi(Module):
     
     
     _inspect: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_inspect", mungers=[default_root_munger]
+        namespace + "_" + "inspect".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def inspect(self, *args) -> Any:
@@ -63,7 +63,7 @@ class AsyncTxpoolApi(Module):
     
     
     _status: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_status", mungers=[default_root_munger]
+        namespace + "_" + "status".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def status(self, *args) -> Any:

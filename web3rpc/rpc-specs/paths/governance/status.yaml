@@ -12,7 +12,7 @@ servers:
 paths:
   /governance/status:
     post:
-      operationId: governanceStatus
+      operationId: $status
       summary: "governance_status"
       description: |
         Returns a summary of the block header-based governance status.

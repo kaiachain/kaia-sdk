@@ -1,13 +1,13 @@
 const { JsonRpcProvider } = require("@kaiachain/ethers-ext");
 (() => {
   const provider = new JsonRpcProvider("https://public-en-kairos.node.kaia.io");
-  const blockHashOrBlockNumber = 1;
-  const range = 10;
+  const startBlockNumber = 1;
+  const endBlockNumber = 10; // inclusive; at most 50 blocks per call
 
   provider.klay
     .getBlockWithConsensusInfoByNumberRange(
-      blockHashOrBlockNumber,
-      range,
+      startBlockNumber,
+      endBlockNumber,
       {},
       (err, data, response) => {},
     )

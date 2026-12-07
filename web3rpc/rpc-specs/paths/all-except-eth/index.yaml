@@ -89,6 +89,8 @@ paths:
     $ref: ../kaia/block/getCouncil.yaml#/paths/~1kaia~1block~1getCouncil
   /kaia/block/getCouncilSize:
     $ref: ../kaia/block/getCouncilSize.yaml#/paths/~1kaia~1block~1getCouncilSize
+  /kaia/block/getNodesByState:
+    $ref: ../kaia/block/getNodesByState.yaml#/paths/~1kaia~1block~1getNodesByState
   /kaia/block/getHeaderByHash:
     $ref: ../kaia/block/getHeaderByHash.yaml#/paths/~1kaia~1block~1getHeaderByHash
   /kaia/block/getHeaderByNumber:
@@ -271,6 +273,8 @@ paths:
     $ref: ../klay/block/getCouncil.yaml#/paths/~1klay~1block~1getCouncil
   /klay/block/getCouncilSize:
     $ref: ../klay/block/getCouncilSize.yaml#/paths/~1klay~1block~1getCouncilSize
+  /klay/block/getNodesByState:
+    $ref: ../klay/block/getNodesByState.yaml#/paths/~1klay~1block~1getNodesByState
   /klay/block/getHeaderByHash:
     $ref: ../klay/block/getHeaderByHash.yaml#/paths/~1klay~1block~1getHeaderByHash
   /klay/block/getHeaderByNumber:
@@ -630,6 +634,10 @@ paths:
     $ref: ../governance/status.yaml#/paths/~1governance~1status
   /governance/getRewardsAccumulated:
     $ref: ../governance/getRewardsAccumulated.yaml#/paths/~1governance~1getRewardsAccumulated
+  /governance/getPFS:
+    $ref: ../governance/getPFS.yaml#/paths/~1governance~1getPFS
+  /governance/getCFS:
+    $ref: ../governance/getCFS.yaml#/paths/~1governance~1getCFS
 
   # admin
   /admin/addPeer:

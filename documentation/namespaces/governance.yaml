@@ -21,6 +21,8 @@ paths:
   # governance
   /governance/chainConfig:
     $ref: ../../web3rpc/rpc-specs/paths/governance/chainConfig.yaml#/paths/~1governance~1chainConfig
+  /governance/getParams:
+    $ref: ../../web3rpc/rpc-specs/paths/governance/getParams.yaml#/paths/~1governance~1getParams
   /governance/getStakingInfo:
     $ref: ../../web3rpc/rpc-specs/paths/governance/getStakingInfo.yaml#/paths/~1governance~1getStakingInfo
   /governance/idxCache:
@@ -51,3 +53,7 @@ paths:
     $ref: ../../web3rpc/rpc-specs/paths/governance/getRewardsAccumulated.yaml#/paths/~1governance~1getRewardsAccumulated
   /governance/status:
     $ref: ../../web3rpc/rpc-specs/paths/governance/status.yaml#/paths/~1governance~1status
+  /governance/getPFS:
+    $ref: ../../web3rpc/rpc-specs/paths/governance/getPFS.yaml#/paths/~1governance~1getPFS
+  /governance/getCFS:
+    $ref: ../../web3rpc/rpc-specs/paths/governance/getCFS.yaml#/paths/~1governance~1getCFS

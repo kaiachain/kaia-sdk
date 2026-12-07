@@ -18,7 +18,7 @@ class PersonalApi(GethPersonal):
     
     
     _derive_account: Method[Callable[..., Any]] = Method(
-        namespace + "_deriveAccount", mungers=[default_root_munger]
+        namespace + "_" + "deriveAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     def derive_account(self, *args) -> Any:
@@ -26,7 +26,7 @@ class PersonalApi(GethPersonal):
     
     
     _ec_recover: Method[Callable[..., Any]] = Method(
-        namespace + "_ecRecover", mungers=[default_root_munger]
+        namespace + "_" + "ecRecover".lstrip("$."), mungers=[default_root_munger]
     )
 
     def ec_recover(self, *args) -> Any:
@@ -34,7 +34,7 @@ class PersonalApi(GethPersonal):
     
     
     _import_raw_key: Method[Callable[..., Any]] = Method(
-        namespace + "_importRawKey", mungers=[default_root_munger]
+        namespace + "_" + "importRawKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     def import_raw_key(self, *args) -> Any:
@@ -42,7 +42,7 @@ class PersonalApi(GethPersonal):
     
     
     _list_accounts: Method[Callable[..., Any]] = Method(
-        namespace + "_listAccounts", mungers=[default_root_munger]
+        namespace + "_" + "listAccounts".lstrip("$."), mungers=[default_root_munger]
     )
 
     def list_accounts(self, *args) -> Any:
@@ -50,7 +50,7 @@ class PersonalApi(GethPersonal):
     
     
     _list_wallets: Method[Callable[..., Any]] = Method(
-        namespace + "_listWallets", mungers=[default_root_munger]
+        namespace + "_" + "listWallets".lstrip("$."), mungers=[default_root_munger]
     )
 
     def list_wallets(self, *args) -> Any:
@@ -58,7 +58,7 @@ class PersonalApi(GethPersonal):
     
     
     _lock_account: Method[Callable[..., Any]] = Method(
-        namespace + "_lockAccount", mungers=[default_root_munger]
+        namespace + "_" + "lockAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     def lock_account(self, *args) -> Any:
@@ -66,7 +66,7 @@ class PersonalApi(GethPersonal):
     
     
     _new_account: Method[Callable[..., Any]] = Method(
-        namespace + "_newAccount", mungers=[default_root_munger]
+        namespace + "_" + "newAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     def new_account(self, *args) -> Any:
@@ -74,7 +74,7 @@ class PersonalApi(GethPersonal):
     
     
     _open_wallet: Method[Callable[..., Any]] = Method(
-        namespace + "_openWallet", mungers=[default_root_munger]
+        namespace + "_" + "openWallet".lstrip("$."), mungers=[default_root_munger]
     )
 
     def open_wallet(self, *args) -> Any:
@@ -82,7 +82,7 @@ class PersonalApi(GethPersonal):
     
     
     _replace_raw_key: Method[Callable[..., Any]] = Method(
-        namespace + "_replaceRawKey", mungers=[default_root_munger]
+        namespace + "_" + "replaceRawKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     def replace_raw_key(self, *args) -> Any:
@@ -90,7 +90,7 @@ class PersonalApi(GethPersonal):
     
     
     _send_account_update: Method[Callable[..., Any]] = Method(
-        namespace + "_sendAccountUpdate", mungers=[default_root_munger]
+        namespace + "_" + "sendAccountUpdate".lstrip("$."), mungers=[default_root_munger]
     )
 
     def send_account_update(self, *args) -> Any:
@@ -98,7 +98,7 @@ class PersonalApi(GethPersonal):
     
     
     _send_transaction: Method[Callable[..., Any]] = Method(
-        namespace + "_sendTransaction", mungers=[default_root_munger]
+        namespace + "_" + "sendTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     def send_transaction(self, *args) -> Any:
@@ -106,7 +106,7 @@ class PersonalApi(GethPersonal):
     
     
     _send_value_transfer: Method[Callable[..., Any]] = Method(
-        namespace + "_sendValueTransfer", mungers=[default_root_munger]
+        namespace + "_" + "sendValueTransfer".lstrip("$."), mungers=[default_root_munger]
     )
 
     def send_value_transfer(self, *args) -> Any:
@@ -114,7 +114,7 @@ class PersonalApi(GethPersonal):
     
     
     _sign: Method[Callable[..., Any]] = Method(
-        namespace + "_sign", mungers=[default_root_munger]
+        namespace + "_" + "sign".lstrip("$."), mungers=[default_root_munger]
     )
 
     def sign(self, *args) -> Any:
@@ -122,7 +122,7 @@ class PersonalApi(GethPersonal):
     
     
     _sign_transaction: Method[Callable[..., Any]] = Method(
-        namespace + "_signTransaction", mungers=[default_root_munger]
+        namespace + "_" + "signTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     def sign_transaction(self, *args) -> Any:
@@ -130,7 +130,7 @@ class PersonalApi(GethPersonal):
     
     
     _unlock_account: Method[Callable[..., Any]] = Method(
-        namespace + "_unlockAccount", mungers=[default_root_munger]
+        namespace + "_" + "unlockAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     def unlock_account(self, *args) -> Any:
@@ -143,7 +143,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _derive_account: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_deriveAccount", mungers=[default_root_munger]
+        namespace + "_" + "deriveAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def derive_account(self, *args) -> Any:
@@ -151,7 +151,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _ec_recover: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_ecRecover", mungers=[default_root_munger]
+        namespace + "_" + "ecRecover".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def ec_recover(self, *args) -> Any:
@@ -159,7 +159,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _import_raw_key: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_importRawKey", mungers=[default_root_munger]
+        namespace + "_" + "importRawKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def import_raw_key(self, *args) -> Any:
@@ -167,7 +167,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _list_accounts: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_listAccounts", mungers=[default_root_munger]
+        namespace + "_" + "listAccounts".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def list_accounts(self, *args) -> Any:
@@ -175,7 +175,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _list_wallets: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_listWallets", mungers=[default_root_munger]
+        namespace + "_" + "listWallets".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def list_wallets(self, *args) -> Any:
@@ -183,7 +183,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _lock_account: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_lockAccount", mungers=[default_root_munger]
+        namespace + "_" + "lockAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def lock_account(self, *args) -> Any:
@@ -191,7 +191,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _new_account: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_newAccount", mungers=[default_root_munger]
+        namespace + "_" + "newAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def new_account(self, *args) -> Any:
@@ -199,7 +199,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _open_wallet: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_openWallet", mungers=[default_root_munger]
+        namespace + "_" + "openWallet".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def open_wallet(self, *args) -> Any:
@@ -207,7 +207,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _replace_raw_key: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_replaceRawKey", mungers=[default_root_munger]
+        namespace + "_" + "replaceRawKey".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def replace_raw_key(self, *args) -> Any:
@@ -215,7 +215,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _send_account_update: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sendAccountUpdate", mungers=[default_root_munger]
+        namespace + "_" + "sendAccountUpdate".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def send_account_update(self, *args) -> Any:
@@ -223,7 +223,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _send_transaction: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sendTransaction", mungers=[default_root_munger]
+        namespace + "_" + "sendTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def send_transaction(self, *args) -> Any:
@@ -231,7 +231,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _send_value_transfer: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sendValueTransfer", mungers=[default_root_munger]
+        namespace + "_" + "sendValueTransfer".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def send_value_transfer(self, *args) -> Any:
@@ -239,7 +239,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _sign: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sign", mungers=[default_root_munger]
+        namespace + "_" + "sign".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def sign(self, *args) -> Any:
@@ -247,7 +247,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _sign_transaction: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_signTransaction", mungers=[default_root_munger]
+        namespace + "_" + "signTransaction".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def sign_transaction(self, *args) -> Any:
@@ -255,7 +255,7 @@ class AsyncPersonalApi(AsyncGethPersonal):
     
     
     _unlock_account: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_unlockAccount", mungers=[default_root_munger]
+        namespace + "_" + "unlockAccount".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def unlock_account(self, *args) -> Any:

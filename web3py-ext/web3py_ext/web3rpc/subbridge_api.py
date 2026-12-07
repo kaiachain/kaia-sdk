@@ -18,7 +18,7 @@ class SubbridgeApi(Module):
     
     
     _add_peer: Method[Callable[..., Any]] = Method(
-        namespace + "_addPeer", mungers=[default_root_munger]
+        namespace + "_" + "addPeer".lstrip("$."), mungers=[default_root_munger]
     )
 
     def add_peer(self, *args) -> Any:
@@ -26,7 +26,7 @@ class SubbridgeApi(Module):
     
     
     _anchoring: Method[Callable[..., Any]] = Method(
-        namespace + "_anchoring", mungers=[default_root_munger]
+        namespace + "_" + "anchoring".lstrip("$."), mungers=[default_root_munger]
     )
 
     def anchoring(self, *args) -> Any:
@@ -34,7 +34,7 @@ class SubbridgeApi(Module):
     
     
     _child_operator: Method[Callable[..., Any]] = Method(
-        namespace + "_childOperator", mungers=[default_root_munger]
+        namespace + "_" + "childOperator".lstrip("$."), mungers=[default_root_munger]
     )
 
     def child_operator(self, *args) -> Any:
@@ -42,7 +42,7 @@ class SubbridgeApi(Module):
     
     
     _child_operator_balance: Method[Callable[..., Any]] = Method(
-        namespace + "_childOperatorBalance", mungers=[default_root_munger]
+        namespace + "_" + "childOperatorBalance".lstrip("$."), mungers=[default_root_munger]
     )
 
     def child_operator_balance(self, *args) -> Any:
@@ -50,7 +50,7 @@ class SubbridgeApi(Module):
     
     
     _child_operator_nonce: Method[Callable[..., Any]] = Method(
-        namespace + "_childOperatorNonce", mungers=[default_root_munger]
+        namespace + "_" + "childOperatorNonce".lstrip("$."), mungers=[default_root_munger]
     )
 
     def child_operator_nonce(self, *args) -> Any:
@@ -58,7 +58,7 @@ class SubbridgeApi(Module):
     
     
     _convert_request_tx_hash_to_handle_tx_hash: Method[Callable[..., Any]] = Method(
-        namespace + "_convertRequestTxHashToHandleTxHash", mungers=[default_root_munger]
+        namespace + "_" + "convertRequestTxHashToHandleTxHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     def convert_request_tx_hash_to_handle_tx_hash(self, *args) -> Any:
@@ -66,7 +66,7 @@ class SubbridgeApi(Module):
     
     
     _deploy_bridge: Method[Callable[..., Any]] = Method(
-        namespace + "_deployBridge", mungers=[default_root_munger]
+        namespace + "_" + "deployBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     def deploy_bridge(self, *args) -> Any:
@@ -74,7 +74,7 @@ class SubbridgeApi(Module):
     
     
     _deregister_bridge: Method[Callable[..., Any]] = Method(
-        namespace + "_deregisterBridge", mungers=[default_root_munger]
+        namespace + "_" + "deregisterBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     def deregister_bridge(self, *args) -> Any:
@@ -82,7 +82,7 @@ class SubbridgeApi(Module):
     
     
     _deregister_token: Method[Callable[..., Any]] = Method(
-        namespace + "_deregisterToken", mungers=[default_root_munger]
+        namespace + "_" + "deregisterToken".lstrip("$."), mungers=[default_root_munger]
     )
 
     def deregister_token(self, *args) -> Any:
@@ -90,7 +90,7 @@ class SubbridgeApi(Module):
     
     
     _get_bridge_information: Method[Callable[..., Any]] = Method(
-        namespace + "_getBridgeInformation", mungers=[default_root_munger]
+        namespace + "_" + "getBridgeInformation".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_bridge_information(self, *args) -> Any:
@@ -98,7 +98,7 @@ class SubbridgeApi(Module):
     
     
     _get_receipt_from_parent_chain: Method[Callable[..., Any]] = Method(
-        namespace + "_getReceiptFromParentChain", mungers=[default_root_munger]
+        namespace + "_" + "getReceiptFromParentChain".lstrip("$."), mungers=[default_root_munger]
     )
 
     def get_receipt_from_parent_chain(self, *args) -> Any:
@@ -106,7 +106,7 @@ class SubbridgeApi(Module):
     
     
     _latest_anchored_block_number: Method[Callable[..., Any]] = Method(
-        namespace + "_latestAnchoredBlockNumber", mungers=[default_root_munger]
+        namespace + "_" + "latestAnchoredBlockNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     def latest_anchored_block_number(self, *args) -> Any:
@@ -114,7 +114,7 @@ class SubbridgeApi(Module):
     
     
     _list_bridge: Method[Callable[..., Any]] = Method(
-        namespace + "_listBridge", mungers=[default_root_munger]
+        namespace + "_" + "listBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     def list_bridge(self, *args) -> Any:
@@ -122,7 +122,7 @@ class SubbridgeApi(Module):
     
     
     _node_info: Method[Callable[..., Any]] = Method(
-        namespace + "_nodeInfo", mungers=[default_root_munger]
+        namespace + "_" + "nodeInfo".lstrip("$."), mungers=[default_root_munger]
     )
 
     def node_info(self, *args) -> Any:
@@ -130,7 +130,7 @@ class SubbridgeApi(Module):
     
     
     _parent_operator: Method[Callable[..., Any]] = Method(
-        namespace + "_parentOperator", mungers=[default_root_munger]
+        namespace + "_" + "parentOperator".lstrip("$."), mungers=[default_root_munger]
     )
 
     def parent_operator(self, *args) -> Any:
@@ -138,7 +138,7 @@ class SubbridgeApi(Module):
     
     
     _parent_operator_balance: Method[Callable[..., Any]] = Method(
-        namespace + "_parentOperatorBalance", mungers=[default_root_munger]
+        namespace + "_" + "parentOperatorBalance".lstrip("$."), mungers=[default_root_munger]
     )
 
     def parent_operator_balance(self, *args) -> Any:
@@ -146,7 +146,7 @@ class SubbridgeApi(Module):
     
     
     _parent_operator_nonce: Method[Callable[..., Any]] = Method(
-        namespace + "_parentOperatorNonce", mungers=[default_root_munger]
+        namespace + "_" + "parentOperatorNonce".lstrip("$."), mungers=[default_root_munger]
     )
 
     def parent_operator_nonce(self, *args) -> Any:
@@ -154,7 +154,7 @@ class SubbridgeApi(Module):
     
     
     _register_bridge: Method[Callable[..., Any]] = Method(
-        namespace + "_registerBridge", mungers=[default_root_munger]
+        namespace + "_" + "registerBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     def register_bridge(self, *args) -> Any:
@@ -162,7 +162,7 @@ class SubbridgeApi(Module):
     
     
     _register_token: Method[Callable[..., Any]] = Method(
-        namespace + "_registerToken", mungers=[default_root_munger]
+        namespace + "_" + "registerToken".lstrip("$."), mungers=[default_root_munger]
     )
 
     def register_token(self, *args) -> Any:
@@ -170,7 +170,7 @@ class SubbridgeApi(Module):
     
     
     _remove_peer: Method[Callable[..., Any]] = Method(
-        namespace + "_removePeer", mungers=[default_root_munger]
+        namespace + "_" + "removePeer".lstrip("$."), mungers=[default_root_munger]
     )
 
     def remove_peer(self, *args) -> Any:
@@ -178,7 +178,7 @@ class SubbridgeApi(Module):
     
     
     _send_chain_txslimit: Method[Callable[..., Any]] = Method(
-        namespace + "_sendChainTxslimit", mungers=[default_root_munger]
+        namespace + "_" + "sendChainTxslimit".lstrip("$."), mungers=[default_root_munger]
     )
 
     def send_chain_txslimit(self, *args) -> Any:
@@ -186,7 +186,7 @@ class SubbridgeApi(Module):
     
     
     _subscribe_bridge: Method[Callable[..., Any]] = Method(
-        namespace + "_subscribeBridge", mungers=[default_root_munger]
+        namespace + "_" + "subscribeBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     def subscribe_bridge(self, *args) -> Any:
@@ -194,7 +194,7 @@ class SubbridgeApi(Module):
     
     
     _unsubscribe_bridge: Method[Callable[..., Any]] = Method(
-        namespace + "_unsubscribeBridge", mungers=[default_root_munger]
+        namespace + "_" + "unsubscribeBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     def unsubscribe_bridge(self, *args) -> Any:
@@ -207,7 +207,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _add_peer: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_addPeer", mungers=[default_root_munger]
+        namespace + "_" + "addPeer".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def add_peer(self, *args) -> Any:
@@ -215,7 +215,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _anchoring: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_anchoring", mungers=[default_root_munger]
+        namespace + "_" + "anchoring".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def anchoring(self, *args) -> Any:
@@ -223,7 +223,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _child_operator: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_childOperator", mungers=[default_root_munger]
+        namespace + "_" + "childOperator".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def child_operator(self, *args) -> Any:
@@ -231,7 +231,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _child_operator_balance: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_childOperatorBalance", mungers=[default_root_munger]
+        namespace + "_" + "childOperatorBalance".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def child_operator_balance(self, *args) -> Any:
@@ -239,7 +239,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _child_operator_nonce: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_childOperatorNonce", mungers=[default_root_munger]
+        namespace + "_" + "childOperatorNonce".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def child_operator_nonce(self, *args) -> Any:
@@ -247,7 +247,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _convert_request_tx_hash_to_handle_tx_hash: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_convertRequestTxHashToHandleTxHash", mungers=[default_root_munger]
+        namespace + "_" + "convertRequestTxHashToHandleTxHash".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def convert_request_tx_hash_to_handle_tx_hash(self, *args) -> Any:
@@ -255,7 +255,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _deploy_bridge: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_deployBridge", mungers=[default_root_munger]
+        namespace + "_" + "deployBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def deploy_bridge(self, *args) -> Any:
@@ -263,7 +263,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _deregister_bridge: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_deregisterBridge", mungers=[default_root_munger]
+        namespace + "_" + "deregisterBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def deregister_bridge(self, *args) -> Any:
@@ -271,7 +271,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _deregister_token: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_deregisterToken", mungers=[default_root_munger]
+        namespace + "_" + "deregisterToken".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def deregister_token(self, *args) -> Any:
@@ -279,7 +279,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _get_bridge_information: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getBridgeInformation", mungers=[default_root_munger]
+        namespace + "_" + "getBridgeInformation".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_bridge_information(self, *args) -> Any:
@@ -287,7 +287,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _get_receipt_from_parent_chain: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_getReceiptFromParentChain", mungers=[default_root_munger]
+        namespace + "_" + "getReceiptFromParentChain".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def get_receipt_from_parent_chain(self, *args) -> Any:
@@ -295,7 +295,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _latest_anchored_block_number: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_latestAnchoredBlockNumber", mungers=[default_root_munger]
+        namespace + "_" + "latestAnchoredBlockNumber".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def latest_anchored_block_number(self, *args) -> Any:
@@ -303,7 +303,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _list_bridge: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_listBridge", mungers=[default_root_munger]
+        namespace + "_" + "listBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def list_bridge(self, *args) -> Any:
@@ -311,7 +311,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _node_info: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_nodeInfo", mungers=[default_root_munger]
+        namespace + "_" + "nodeInfo".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def node_info(self, *args) -> Any:
@@ -319,7 +319,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _parent_operator: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_parentOperator", mungers=[default_root_munger]
+        namespace + "_" + "parentOperator".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def parent_operator(self, *args) -> Any:
@@ -327,7 +327,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _parent_operator_balance: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_parentOperatorBalance", mungers=[default_root_munger]
+        namespace + "_" + "parentOperatorBalance".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def parent_operator_balance(self, *args) -> Any:
@@ -335,7 +335,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _parent_operator_nonce: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_parentOperatorNonce", mungers=[default_root_munger]
+        namespace + "_" + "parentOperatorNonce".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def parent_operator_nonce(self, *args) -> Any:
@@ -343,7 +343,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _register_bridge: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_registerBridge", mungers=[default_root_munger]
+        namespace + "_" + "registerBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def register_bridge(self, *args) -> Any:
@@ -351,7 +351,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _register_token: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_registerToken", mungers=[default_root_munger]
+        namespace + "_" + "registerToken".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def register_token(self, *args) -> Any:
@@ -359,7 +359,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _remove_peer: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_removePeer", mungers=[default_root_munger]
+        namespace + "_" + "removePeer".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def remove_peer(self, *args) -> Any:
@@ -367,7 +367,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _send_chain_txslimit: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_sendChainTxslimit", mungers=[default_root_munger]
+        namespace + "_" + "sendChainTxslimit".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def send_chain_txslimit(self, *args) -> Any:
@@ -375,7 +375,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _subscribe_bridge: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_subscribeBridge", mungers=[default_root_munger]
+        namespace + "_" + "subscribeBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def subscribe_bridge(self, *args) -> Any:
@@ -383,7 +383,7 @@ class AsyncSubbridgeApi(Module):
     
     
     _unsubscribe_bridge: Method[Callable[..., Awaitable[Any]]] = Method(
-        namespace + "_unsubscribeBridge", mungers=[default_root_munger]
+        namespace + "_" + "unsubscribeBridge".lstrip("$."), mungers=[default_root_munger]
     )
 
     async def unsubscribe_bridge(self, *args) -> Any:

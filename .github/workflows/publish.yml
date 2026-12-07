@@ -61,8 +61,9 @@ jobs:
               - "web3j-ext/web3j-ext/build.gradle"
             web3py-ext:
               - "web3py-ext/setup.py"
-            web3rpc:
+            web3rpc-java:
               - "web3rpc/sdk/client/java/java-config.yaml"
+            web3rpc-javascript:
               - "web3rpc/sdk/client/javascript/javascript-config.yaml"
             js-ext-core: 
               - "js-ext-core/package.json"
@@ -144,7 +145,7 @@ jobs:
           packages-dir: web3py-ext/dist
 
       - name: generate web3rpc-java sdk
-        if: steps.verify-changed-files.outputs.web3rpc_any_changed  == 'true' 
+        if: steps.verify-changed-files.outputs.web3rpc-java_any_changed == 'true'
         shell: bash
         run: |
           cd web3rpc/sdk/client/java && bash -x java-generate.sh  && cd -
@@ -154,7 +155,7 @@ jobs:
           ORG_GRADLE_PROJECT_SIGNINGKEY: ${{ secrets.ORG_GRADLE_PROJECT_SIGNINGKEY }}
 
       - name: Publish web3rpc-java sdk
-        if: steps.verify-changed-files.outputs.web3rpc_any_changed   == 'true'
+        if: steps.verify-changed-files.outputs.web3rpc-java_any_changed == 'true'
         run: |
           cd web3rpc/sdk/client/java/openapi && gradle build && gradle publish \
           && cd build/libs && zip -r web3rpc-java.zip io \
@@ -166,13 +167,13 @@ jobs:
           ORG_GRADLE_PROJECT_SIGNINGKEY: ${{ secrets.ORG_GRADLE_PROJECT_SIGNINGKEY }}
             
       - name: generate web3rpc-javascript sdk
-        if: steps.verify-changed-files.outputs.web3rpc_any_changed == 'true' 
+        if: steps.verify-changed-files.outputs.web3rpc-javascript_any_changed == 'true'
         shell: bash
         run: |
           cd web3rpc/sdk/client/javascript && bash -x javascript-generate.sh && cd -
 
       - name: publish web3rpc-javascript sdk
-        if: steps.verify-changed-files.outputs.web3rpc_any_changed == 'true'
+        if: steps.verify-changed-files.outputs.web3rpc-javascript_any_changed == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |

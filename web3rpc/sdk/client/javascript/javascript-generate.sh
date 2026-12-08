@@ -22,6 +22,9 @@ cp .openapi-generator-ignore "${CURRENT_FILE_DIR}/openapi"
 sh "${PROJECT_DIR}"/bin/web3rpc-openapi-generator-cli generate -c "${CURRENT_FILE_DIR}/javascript-config.yaml"
 
 cd "${CURRENT_FILE_DIR}/openapi"
+# The generated package.json has no repository field. npm rejects a publish
+# with provenance unless repository.url matches the GitHub repository.
+npm pkg set repository.type=git repository.url=https://github.com/kaiachain/kaia-sdk
 yarn install
 yarn build
 yarn link

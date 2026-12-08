@@ -22,7 +22,11 @@ jobs:
         with:
             main-branch-name: "main"
             workflow-id: "publish.yml"
-            last-successful-event: "pull-request"
+            # This workflow is started by workflow_run, so compare against the
+            # last successful publish run. With any other event name no run is
+            # found and the base falls back to HEAD~1 of main, which misses
+            # version bumps that reached main in an earlier merge.
+            last-successful-event: "workflow_run"
 
       - name: Setup Node
         uses: actions/setup-node@v3

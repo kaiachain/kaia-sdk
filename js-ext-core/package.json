@@ -2,6 +2,10 @@
   "name": "@kaiachain/js-ext-core",
   "version": "2.2.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kaiachain/kaia-sdk"
+  },
   "main": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
   "sideEffects": false,
